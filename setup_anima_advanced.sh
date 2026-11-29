@@ -33,11 +33,18 @@ else PY="$(command -v python3 || command -v python)"; fi
 PIP=("$PY" -m pip)
 echo "Python for pip: $PY"
 
+# Download hardening: a stalled transfer must never wedge provisioning forever
+# (that leaves /.provisioning set, so ComfyUI stays paused and the UI never opens).
+# Big files: abort only if the speed stays under 2 KB/s for 120s, then retry (resumes with -C -).
+CURL_OPTS=(--fail -L --connect-timeout 30 --speed-limit 2048 --speed-time 120 --retry 5 --retry-delay 5 --retry-connrefused)
+# Small API/metadata calls: short, bounded, a couple of retries.
+API_OPTS=(--fail --connect-timeout 15 --max-time 45 --retry 2 --retry-delay 3)
+
 fetch () {  # $1 url  $2 dest
   local url="$1" dest="$2"; mkdir -p "$(dirname "$dest")"
   if [ -s "$dest" ]; then echo "  SKIP (exists): ${dest#$COMFY_ROOT/}"; return 0; fi
   echo "  GET: ${dest#$COMFY_ROOT/}"
-  if ! curl -L --fail -C - "${HF_AUTH[@]}" -o "$dest" "$url"; then
+  if ! curl "${CURL_OPTS[@]}" -C - "${HF_AUTH[@]}" -o "$dest" "$url"; then
     echo "  !! FAILED: ${dest#$COMFY_ROOT/}"; rm -f "$dest"; FAILS+=("$dest"); fi
 }
 civitai_find () {  # $1 civitai model id  $2 exact filename to match  $3 dest
@@ -50,7 +57,7 @@ civitai_find () {  # $1 civitai model id  $2 exact filename to match  $3 dest
   if [ -s "$dest" ]; then echo "  SKIP (exists): ${dest#$COMFY_ROOT/}"; return 0; fi
   echo "  RESOLVE (civitai model $mid): $fname"
   local durl
-  durl=$(curl -sL --fail "https://civitai.com/api/v1/models/${mid}?token=${CIVITAI_TOKEN}" \
+  durl=$(curl -sL "${API_OPTS[@]}" "https://civitai.com/api/v1/models/${mid}?token=${CIVITAI_TOKEN}" \
     | "$PY" -c "import sys,json;
 d=json.load(sys.stdin); t='''$fname'''.lower(); u=''
 for v in d.get('modelVersions',[]):
@@ -60,7 +67,7 @@ print(u)" 2>/dev/null)
   if [ -z "$durl" ]; then
     echo "  !! could not find '$fname' in CivitAI model $mid"; FAILS+=("$dest (not found in model $mid)"); return 1; fi
   local sep="?"; [[ "$durl" == *"?"* ]] && sep="&"
-  if ! curl -L --fail -C - -o "$dest" "${durl}${sep}token=${CIVITAI_TOKEN}"; then
+  if ! curl "${CURL_OPTS[@]}" -C - -o "$dest" "${durl}${sep}token=${CIVITAI_TOKEN}"; then
     echo "  !! FAILED: ${dest#$COMFY_ROOT/}"; rm -f "$dest"; FAILS+=("$dest"); fi
 }
 civitai_lora () {  # $1 version_id  $2 file_id  -> models/loras/ with the real filename
@@ -73,7 +80,7 @@ civitai_lora () {  # $1 version_id  $2 file_id  -> models/loras/ with the real f
   # early boot this endpoint sometimes returns empty and all LoRAs "fail to resolve".
   local info name tries=0
   while [ $tries -lt 4 ]; do
-    info=$(curl -sL "https://civitai.com/api/v1/model-versions/${vid}?token=${CIVITAI_TOKEN}")
+    info=$(curl -sL --connect-timeout 15 --max-time 45 "https://civitai.com/api/v1/model-versions/${vid}?token=${CIVITAI_TOKEN}")
     name=$(printf '%s' "$info" | "$PY" -c "import sys,json
 try: d=json.load(sys.stdin)
 except Exception: sys.exit(0)
@@ -89,13 +96,13 @@ print(n)" 2>/dev/null)
     local dest="$dir/$name"
     if [ -s "$dest" ]; then echo "  SKIP (exists): loras/$name"; return 0; fi
     echo "  GET (civitai lora): loras/$name"
-    if curl -L --fail -C - -o "$dest" "$dl"; then return 0; fi
+    if curl "${CURL_OPTS[@]}" -C - -o "$dest" "$dl"; then return 0; fi
     echo "  !! direct GET failed for loras/$name — trying server filename"; rm -f "$dest"
   else
     echo "  !! name unresolved (version $vid) after retries — downloading via server filename"
   fi
   # Fallback: let curl name the file from the Content-Disposition header (no version API needed).
-  if ( cd "$dir" && curl -L --fail -OJ --remote-header-name "$dl" ); then
+  if ( cd "$dir" && curl "${CURL_OPTS[@]}" -OJ --remote-header-name "$dl" ); then
     echo "  OK (server-named): lora version $vid"; return 0; fi
   echo "  !! FAILED: lora version $vid"; FAILS+=("lora $vid"); return 1
 }
@@ -104,7 +111,8 @@ clone () {  # $1 repo url
   local url="$1" name dir; name="$(basename "$url" .git)"; dir="$COMFY_ROOT/custom_nodes/$name"
   if [ -d "$dir" ]; then echo "  SKIP (exists): $name"; return 0; fi
   echo "  CLONE: $name"
-  if git clone --depth 1 "$url" "$dir"; then
+  # Abort a stalled clone (low-speed guard + 15-min hard cap) so it can't wedge provisioning.
+  if GIT_HTTP_LOW_SPEED_LIMIT=2048 GIT_HTTP_LOW_SPEED_TIME=120 timeout 900 git clone --depth 1 "$url" "$dir"; then
     [ -f "$dir/requirements.txt" ] && { "${PIP[@]}" install -r "$dir/requirements.txt" || { echo "  !! reqs failed: $name"; FAILS+=("deps: $name"); }; }
     [ -f "$dir/install.py" ] && ( cd "$dir" && "$PY" install.py ) || true
   else echo "  !! clone failed: $url"; FAILS+=("node: $url"); fi
@@ -149,7 +157,7 @@ install_workflows () {
   mkdir -p "$wdir"
   for wf in AnimaAdvancedV10.json AnimaAdvancedV10_PosePicker.json; do
     echo "  GET: workflows/$wf"
-    if ! curl -sL --fail -o "$wdir/$wf" "$base/$wf"; then
+    if ! curl -sL "${API_OPTS[@]}" -o "$wdir/$wf" "$base/$wf"; then
       echo "  !! FAILED: workflows/$wf"; FAILS+=("workflow $wf"); fi
   done
 }
@@ -215,8 +223,20 @@ case "$WHAT" in
   *) echo "usage: bash setup_anima_advanced.sh [all|nodes|models|workflows]"; exit 2 ;;
 esac
 
-if command -v supervisorctl >/dev/null 2>&1 && [ "$WHAT" != "models" ]; then
-  say "Restarting ComfyUI"; supervisorctl restart comfyui || echo "  (restart via Instance Portal if needed)"
+# Finalize: guarantee the UI comes up. The Vast template keeps ComfyUI + api-wrapper
+# PAUSED while /.provisioning exists; if any earlier step had wedged, the page would
+# "load forever". Clearing the flag and (re)starting the paused services unblocks it,
+# even when some downloads are still listed under "need attention".
+if [ "$WHAT" != "models" ]; then
+  rm -f /.provisioning 2>/dev/null || true
+  if command -v supervisorctl >/dev/null 2>&1; then
+    say "Starting ComfyUI + api-wrapper"
+    supervisorctl update >/dev/null 2>&1 || true
+    supervisorctl restart comfyui api-wrapper >/dev/null 2>&1 \
+      || supervisorctl start comfyui api-wrapper >/dev/null 2>&1 \
+      || supervisorctl restart all >/dev/null 2>&1 \
+      || echo "  (start via Instance Portal if needed)"
+  fi
 fi
 echo ""
 if [ ${#FAILS[@]} -gt 0 ]; then
