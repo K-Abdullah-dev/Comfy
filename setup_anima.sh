@@ -203,6 +203,10 @@ install_models () {
         "$COMFY_ROOT/models/text_encoders/qwen_3_06b_base.safetensors"
   fetch "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors" \
         "$COMFY_ROOT/models/vae/qwen_image_vae.safetensors"
+  # Experimental anime-tuned Qwen-Image VAE (Celeste X1-Anima) — selectable in the VAELoader
+  # to compare against the stock qwen_image_vae. CivitAI model-version 3491447.
+  civitai "https://civitai.com/api/download/models/3491447?fileId=3401845" \
+          "$COMFY_ROOT/models/vae/Celeste-X1_Anima-QwenImgVAE-BF16.safetensors"
 
   say "SeedVR2 upscale — 3B (the workflow's ACTIVE upscaler; 7B path is muted)"
   fetch "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors" \
