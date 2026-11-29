@@ -128,6 +128,7 @@ install_nodes () {
   "${PIP[@]}" install opencv-python-headless piexif numpy pillow scipy || echo "  !! shared deps install hiccup"
   # --- exact pack list, derived from the workflow's declared node sources ---
   clone https://github.com/ltdrdata/ComfyUI-Manager            # GUI node/model manager
+  clone https://github.com/Aaalice233/ComfyUI-Aaalice-Workflow-Hub  # Workflow Hub: subscribe/download Aaalice's OFFICIAL workflows + their exact (locked) node deps
   clone https://github.com/Aaalice233/ComfyUI-Aaalice-Nodes    # PromptSelector, QuickGroupManager, BooruGallery (core of the workflow)
   clone https://github.com/Aaalice233/ComfyUI-Aaalice-Image-Picker  # AaaliceImagePicker
   clone https://github.com/yawiii/ComfyUI-Prompt-Assistant     # PromptExpand, ImageCaptionNode
