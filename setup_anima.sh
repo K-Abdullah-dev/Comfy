@@ -168,13 +168,14 @@ install_workflows () {
 
 # -------------------------------------------------------------------- models
 install_models () {
-  say "Base models (CivitAI — need CIVITAI_TOKEN)"
-  # MiaoMiao Harem (Anima) — your pinned file
-  civitai "https://civitai.com/api/download/models/3248362?fileId=3131298" \
-          "$COMFY_ROOT/models/diffusion_models/miaomiaoHaremAnima.safetensors"
-  # SilvermoonMix Anima v2.3 2.9B Turbo (default base UNet)
-  civitai "https://civitai.com/api/download/models/3335132" \
-          "$COMFY_ROOT/models/diffusion_models/silvermoonmixAnima_v2329BTurbo.safetensors"
+  say "Base model — Anima v1.0 (the workflow's DEFAULT preset: anima-base-v1.0)"
+  # Base Model Loader default selection = UNET anima-base-v1.0.safetensors, CLIP
+  # qwen_3_06b_base (type stable_diffusion), VAE qwen_image_vae (both fetched below).
+  # Alternate presets (Krea2-Turbo, Silvermoon(-Turbo), MiaoMiao Harem, FLUX.2 Klein)
+  # are NOT pulled by default — with no persistent volume that would be 60GB+ every
+  # boot. To switch base model, grab that one via ComfyUI-Manager / Workflow Hub.
+  fetch "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-base-v1.0.safetensors" \
+        "$COMFY_ROOT/models/diffusion_models/anima-base-v1.0.safetensors"
 
   say "LoRA (CivitAI — need CIVITAI_TOKEN)"
   civitai_lora 2959007 2838381   # urn:air:anima:lora:civitai:1252497@2959007+2838381
@@ -190,11 +191,11 @@ install_models () {
   fetch "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors" \
         "$COMFY_ROOT/models/vae/qwen_image_vae.safetensors"
 
-  say "SeedVR2 upscale (HuggingFace)"
-  fetch "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_7b_sharp_int8_convrot.safetensors" \
-        "$COMFY_ROOT/models/diffusion_models/seedvr2_7b_sharp_int8_convrot.safetensors"
-  fetch "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/vae/seedvr2_ema_vae_fp16.safetensors" \
-        "$COMFY_ROOT/models/vae/ema_vae_fp16.safetensors"   # loader expects this name
+  say "SeedVR2 upscale — 3B (the workflow's ACTIVE upscaler; 7B path is muted)"
+  fetch "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors" \
+        "$COMFY_ROOT/models/diffusion_models/seedvr2_3b_int8_convrot.safetensors"
+  fetch "https://huggingface.co/numz/SeedVR2_comfyUI/resolve/main/ema_vae_fp16.safetensors" \
+        "$COMFY_ROOT/models/vae/ema_vae_fp16.safetensors"   # SeedVR2 VAE, loader expects this name
 
   say "Face refine — Forbidden Vision (HuggingFace, exact names)"
   for f in ForbiddenVision_face_detect_v1.pt \
