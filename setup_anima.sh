@@ -168,14 +168,15 @@ install_workflows () {
 
 # -------------------------------------------------------------------- models
 install_models () {
-  say "Base model — Anima v1.0 (the workflow's DEFAULT preset: anima-base-v1.0)"
-  # Base Model Loader default selection = UNET anima-base-v1.0.safetensors, CLIP
-  # qwen_3_06b_base (type stable_diffusion), VAE qwen_image_vae (both fetched below).
-  # Alternate presets (Krea2-Turbo, Silvermoon(-Turbo), MiaoMiao Harem, FLUX.2 Klein)
-  # are NOT pulled by default — with no persistent volume that would be 60GB+ every
-  # boot. To switch base model, grab that one via ComfyUI-Manager / Workflow Hub.
-  fetch "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-base-v1.0.safetensors" \
-        "$COMFY_ROOT/models/diffusion_models/anima-base-v1.0.safetensors"
+  say "Base model — MiaoMiao Harem (Anima) — the workflow's SELECTED base (CivitAI)"
+  # The Base Model Loader's top-level selection (node 167) is miaomiaoHaremAnima.safetensors
+  # — the loader's internal anima-base-v1.0 is an overridden fallback that's never used.
+  # CLIP qwen_3_06b_base + VAE qwen_image_vae (fetched below) are shared across the Anima family.
+  # Alternate presets (anima-base-v1.0, Krea2-Turbo, Silvermoon, FLUX.2 Klein) are NOT pulled by
+  # default — no persistent volume means that'd be 60GB+ re-downloaded each boot; grab the one
+  # you want via ComfyUI-Manager / Workflow Hub if you switch the loader.
+  civitai "https://civitai.com/api/download/models/3248362?fileId=3131298" \
+          "$COMFY_ROOT/models/diffusion_models/miaomiaoHaremAnima.safetensors"
 
   say "LoRA (CivitAI — need CIVITAI_TOKEN)"
   civitai_lora 2959007 2838381   # urn:air:anima:lora:civitai:1252497@2959007+2838381
