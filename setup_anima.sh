@@ -4,20 +4,21 @@
 #  Base models: SilvermoonMix Anima Turbo  +  MiaoMiao Harem (Anima)
 #  Features:    SeedVR2 upscale + Face refine + Interrogation.  No Flux inpaint.
 #
-#  Run this on a brand-new rented instance. When it finishes, every model and
-#  custom node is in place; restart/start ComfyUI and load workflow_english.json.
-#  There is NO skip-across-instances benefit without a volume — a fresh box
-#  re-downloads everything. (Within one box, a re-run resumes/skips.)
+#  Run this on a brand-new rented instance (via PROVISIONING_SCRIPT, or by hand).
+#  When it finishes, every model and custom node is in place and ComfyUI is
+#  (re)started with the workflow dropped into the panel. No persistent volume:
+#  a fresh box re-downloads everything (within one box, a re-run resumes/skips).
+#
+#  HARDENED so provisioning can't wedge the UI: every download is time-bounded,
+#  and the finalize step ALWAYS clears /.provisioning and restarts ComfyUI +
+#  api-wrapper, even if some items failed — so the page can't "load forever".
 #
 #  SET THESE ON THE BOX (never hard-coded in the file):
 #    export COMFY_ROOT=/workspace/ComfyUI       # your ComfyUI dir
-#    export CIVITAI_TOKEN=xxxxxxxx              # CivitAI API key (for the 2 base models)
+#    export CIVITAI_TOKEN=xxxxxxxx              # CivitAI API key (base models + LoRAs)
 #    export HF_TOKEN=hf_xxx                     # optional, faster/resumable HF
 #
-#  USAGE:
-#    bash setup_anima.sh            # nodes + models, then restarts ComfyUI
-#    bash setup_anima.sh nodes      # custom nodes only
-#    bash setup_anima.sh models     # models only
+#  USAGE: bash setup_anima.sh [all|nodes|models|workflows]
 # ============================================================================
 set -uo pipefail
 
@@ -27,12 +28,30 @@ HF_AUTH=();  [ -n "${HF_TOKEN:-}" ]     && HF_AUTH=(--header "Authorization: Bea
 FAILS=()
 say(){ echo -e "\n=== $* ==="; }
 
+# Pip must install into the ComfyUI venv, not whatever python the provisioning
+# shell happens to be (the Vast template activates /venv/main only AFTER the
+# provisioning script runs, so a bare `pip` lands in the wrong env -> cv2/piexif
+# "No module named" at ComfyUI start).
+if   [ -x /venv/main/bin/python ];                                  then PY=/venv/main/bin/python
+elif [ -n "${VIRTUAL_ENV:-}" ] && [ -x "$VIRTUAL_ENV/bin/python" ]; then PY="$VIRTUAL_ENV/bin/python"
+elif [ -x "$COMFY_ROOT/../venv/bin/python" ];                      then PY="$COMFY_ROOT/../venv/bin/python"
+else PY="$(command -v python3 || command -v python)"; fi
+PIP=("$PY" -m pip)
+echo "Python for pip: $PY"
+
+# Download hardening: a stalled transfer must never wedge provisioning forever
+# (that leaves /.provisioning set, so ComfyUI stays paused and the UI never opens).
+# Big files: abort only if the speed stays under 2 KB/s for 120s, then retry (resumes with -C -).
+CURL_OPTS=(--fail -L --connect-timeout 30 --speed-limit 2048 --speed-time 120 --retry 5 --retry-delay 5 --retry-connrefused)
+# Small API/metadata calls: short, bounded, a couple of retries.
+API_OPTS=(--fail --connect-timeout 15 --max-time 45 --retry 2 --retry-delay 3)
+
 # ---- generic HF / direct fetch: skip if present, resume, hard-fail clean ----
 fetch () {
   local url="$1" dest="$2"; mkdir -p "$(dirname "$dest")"
   if [ -s "$dest" ]; then echo "  SKIP (exists): ${dest#$COMFY_ROOT/}"; return 0; fi
   echo "  GET: ${dest#$COMFY_ROOT/}"
-  if ! curl -L --fail -C - "${HF_AUTH[@]}" -o "$dest" "$url"; then
+  if ! curl "${CURL_OPTS[@]}" -C - "${HF_AUTH[@]}" -o "$dest" "$url"; then
     echo "  !! FAILED: ${dest#$COMFY_ROOT/}"; rm -f "$dest"; FAILS+=("$dest")
   fi
 }
@@ -47,61 +66,66 @@ civitai () {   # $1 = civitai download URL (may already have ?fileId=...)  $2 = 
   fi
   mkdir -p "$(dirname "$dest")"
   if [ -s "$dest" ]; then echo "  SKIP (exists): ${dest#$COMFY_ROOT/}"; return 0; fi
-  # choose ? or & depending on whether the URL already has a query string
   local sep="?"; [[ "$url" == *"?"* ]] && sep="&"
   echo "  GET (civitai): ${dest#$COMFY_ROOT/}"
-  if ! curl -L --fail -C - -o "$dest" "${url}${sep}token=${CIVITAI_TOKEN}"; then
+  if ! curl "${CURL_OPTS[@]}" -C - -o "$dest" "${url}${sep}token=${CIVITAI_TOKEN}"; then
     echo "  !! FAILED: ${dest#$COMFY_ROOT/}"; rm -f "$dest"; FAILS+=("$dest")
   fi
 }
 
-# --------------------------------------------------------------- custom nodes
 civitai_lora () {  # $1 version_id  $2 file_id  -> models/loras/ with the real filename
   local vid="$1" fid="$2" dir="$COMFY_ROOT/models/loras"
   if [ -z "${CIVITAI_TOKEN:-}" ]; then
     echo "  !! CIVITAI_TOKEN not set — skipping LoRA $vid"; FAILS+=("lora $vid (no token)"); return 1; fi
   mkdir -p "$dir"
-  local info name
-  info=$(curl -sL --fail "https://civitai.com/api/v1/model-versions/${vid}?token=${CIVITAI_TOKEN}")
-  name=$(printf '%s' "$info" | python -c "import sys,json
-d=json.load(sys.stdin); fid='$fid'
-n=''
+  local dl="https://civitai.com/api/download/models/${vid}?fileId=${fid}&token=${CIVITAI_TOKEN}"
+  # Resolve the real filename from the version API — with retries, because during
+  # early boot this endpoint sometimes returns empty and all LoRAs "fail to resolve".
+  local info name tries=0
+  while [ $tries -lt 4 ]; do
+    info=$(curl -sL --connect-timeout 15 --max-time 45 "https://civitai.com/api/v1/model-versions/${vid}?token=${CIVITAI_TOKEN}")
+    name=$(printf '%s' "$info" | "$PY" -c "import sys,json
+try: d=json.load(sys.stdin)
+except Exception: sys.exit(0)
+fid='$fid'; n=''
 for f in d.get('files',[]):
     if str(f.get('id'))==fid: n=f.get('name','')
 if not n and d.get('files'): n=d['files'][0].get('name','')
 print(n)" 2>/dev/null)
-  if [ -z "$name" ]; then echo "  !! couldn't resolve LoRA name (version $vid)"; FAILS+=("lora $vid (unresolved)"); return 1; fi
-  local dest="$dir/$name"
-  if [ -s "$dest" ]; then echo "  SKIP (exists): loras/$name"; return 0; fi
-  echo "  GET (civitai lora): loras/$name"
-  if ! curl -L --fail -C - -o "$dest" "https://civitai.com/api/download/models/${vid}?fileId=${fid}&token=${CIVITAI_TOKEN}"; then
-    echo "  !! FAILED: loras/$name"; rm -f "$dest"; FAILS+=("$dest"); fi
+    [ -n "$name" ] && break
+    tries=$((tries+1)); echo "  .. version API empty for $vid, retry $tries/4"; sleep 3
+  done
+  if [ -n "$name" ]; then
+    local dest="$dir/$name"
+    if [ -s "$dest" ]; then echo "  SKIP (exists): loras/$name"; return 0; fi
+    echo "  GET (civitai lora): loras/$name"
+    if curl "${CURL_OPTS[@]}" -C - -o "$dest" "$dl"; then return 0; fi
+    echo "  !! direct GET failed for loras/$name — trying server filename"; rm -f "$dest"
+  else
+    echo "  !! name unresolved (version $vid) after retries — downloading via server filename"
+  fi
+  # Fallback: let curl name the file from the Content-Disposition header (no version API needed).
+  if ( cd "$dir" && curl "${CURL_OPTS[@]}" -OJ --remote-header-name "$dl" ); then
+    echo "  OK (server-named): lora version $vid"; return 0; fi
+  echo "  !! FAILED: lora version $vid"; FAILS+=("lora $vid"); return 1
 }
 
 clone () {
   local url="$1" name dir; name="$(basename "$url" .git)"; dir="$COMFY_ROOT/custom_nodes/$name"
   if [ -d "$dir" ]; then echo "  SKIP (exists): $name"; return 0; fi
   echo "  CLONE: $name"
-  if git clone --depth 1 "$url" "$dir"; then
-    # install this node's Python deps (visible failures, not swallowed)
-    if [ -f "$dir/requirements.txt" ]; then
-      pip install -r "$dir/requirements.txt" || { echo "  !! requirements failed: $name"; FAILS+=("deps: $name"); }
-    fi
-    # some nodes (e.g. Impact Pack) ship an install.py that must run
-    if [ -f "$dir/install.py" ]; then
-      ( cd "$dir" && python install.py ) || echo "  (install.py returned nonzero for $name — usually fine)"
-    fi
-  else echo "  !! clone failed: $url"; FAILS+=("node: $url"); fi
+  # Abort a stalled clone (low-speed guard + 15-min hard cap) so it can't wedge provisioning.
+  if GIT_HTTP_LOW_SPEED_LIMIT=2048 GIT_HTTP_LOW_SPEED_TIME=120 timeout 900 git clone --depth 1 "$url" "$dir"; then
+    [ -f "$dir/requirements.txt" ] && { "${PIP[@]}" install -r "$dir/requirements.txt" || { echo "  !! requirements failed: $name"; FAILS+=("deps: $name"); }; }
+    [ -f "$dir/install.py" ] && ( cd "$dir" && "$PY" install.py ) || true
+  else echo "  !! clone failed (or timed out): $url"; FAILS+=("node: $url"); fi
 }
 
 install_nodes () {
   say "Custom nodes"
   mkdir -p "$COMFY_ROOT/custom_nodes"
-  # Common deps several nodes need but don't always pull in themselves.
-  # opencv-python-headless = OpenCV (cv2) without GUI libs — required by Impact Pack,
-  # and -headless avoids the libGL.so.1 error on a headless server.
-  echo "  Installing shared deps (opencv, etc.)"
-  pip install opencv-python-headless numpy pillow scipy || echo "  !! shared deps install hiccup"
+  echo "  Installing shared deps (opencv, piexif, etc.) into: $PY"
+  "${PIP[@]}" install opencv-python-headless piexif numpy pillow scipy || echo "  !! shared deps install hiccup"
   # --- exact pack list, derived from the workflow's declared node sources ---
   clone https://github.com/ltdrdata/ComfyUI-Manager            # GUI node/model manager
   clone https://github.com/Aaalice233/ComfyUI-Aaalice-Nodes    # PromptSelector, QuickGroupManager, BooruGallery (core of the workflow)
@@ -121,7 +145,24 @@ install_nodes () {
   # (the "NvidiaUpscale" group). Those are Windows + RTX-desktop DLSS nodes and do NOT
   # run on a Linux cloud GPU, so they are intentionally NOT installed. Leave that group
   # muted/bypassed in the workflow; everything else works without it.
+  # Self-heal: ensure every cloned node's deps are in the venv even on a re-run
+  # (clone() skips already-present dirs, so it wouldn't reinstall their requirements).
+  echo "  Ensuring all custom-node requirements are in the venv"
+  for r in "$COMFY_ROOT"/custom_nodes/*/requirements.txt; do
+    [ -f "$r" ] && "${PIP[@]}" install -r "$r" >/dev/null 2>&1 || true
+  done
   echo "  (Any still-missing node: open ComfyUI-Manager -> Install Missing Custom Nodes.)"
+}
+
+install_workflows () {
+  say "Workflow — drop into ComfyUI's panel folder (user/default/workflows)"
+  local wdir="$COMFY_ROOT/user/default/workflows" base="https://raw.githubusercontent.com/K-Abdullah-dev/Comfy/main"
+  mkdir -p "$wdir"
+  for wf in workflow_english.json; do
+    echo "  GET: workflows/$wf"
+    if ! curl -sL "${API_OPTS[@]}" -o "$wdir/$wf" "$base/$wf"; then
+      echo "  !! FAILED: workflows/$wf"; FAILS+=("workflow $wf"); fi
+  done
 }
 
 # -------------------------------------------------------------------- models
@@ -176,7 +217,7 @@ install_models () {
   say "Placeholder input image (Aaalice_example.jpg)"
   mkdir -p "$COMFY_ROOT/input"
   if [ ! -s "$COMFY_ROOT/input/Aaalice_example.jpg" ]; then
-    if python -c "from PIL import Image; Image.new('RGB',(832,1216),(127,127,127)).save('$COMFY_ROOT/input/Aaalice_example.jpg','JPEG')" 2>/dev/null; then
+    if "$PY" -c "from PIL import Image; Image.new('RGB',(832,1216),(127,127,127)).save('$COMFY_ROOT/input/Aaalice_example.jpg','JPEG')" 2>/dev/null; then
       echo "  placeholder ready"
     else
       echo "  (couldn't make placeholder; create input/Aaalice_example.jpg by hand if a LoadImage node complains)"
@@ -191,28 +232,37 @@ echo "ComfyUI root : $COMFY_ROOT"
 echo "CivitAI token: $([ -n "${CIVITAI_TOKEN:-}" ] && echo set || echo 'NOT set')"
 echo "HF token     : $([ -n "${HF_TOKEN:-}" ] && echo set || echo 'NOT set')"
 case "$WHAT" in
-  nodes)  install_nodes ;;
-  models) install_models ;;
-  all)    install_nodes; install_models ;;
-  *) echo "usage: bash setup_anima.sh [all|nodes|models]"; exit 2 ;;
+  nodes)     install_nodes ;;
+  models)    install_models ;;
+  workflows) install_workflows ;;
+  all)       install_nodes; install_models; install_workflows ;;
+  *) echo "usage: bash setup_anima.sh [all|nodes|models|workflows]"; exit 2 ;;
 esac
 
 # -------------------------------------------------------------------- summary
 echo ""
 if [ ${#FAILS[@]} -gt 0 ]; then
-  say "${#FAILS[@]} item(s) FAILED — fix and re-run (done items are skipped)"
+  say "${#FAILS[@]} item(s) need attention (done items are skipped on a re-run)"
   for f in "${FAILS[@]}"; do echo "  - ${f#$COMFY_ROOT/}"; done
-  exit 1
 fi
-say "All models + nodes in place. Nothing manual left."
 
-# ----------------------------------------------------- restart ComfyUI (template)
-# The Vast ComfyUI template runs ComfyUI under supervisor and started it at boot,
-# BEFORE these custom nodes existed. It must be restarted to load them.
-if command -v supervisorctl >/dev/null 2>&1 && [ "$WHAT" != "models" ]; then
-  say "Restarting ComfyUI (supervisorctl restart comfyui)"
-  supervisorctl restart comfyui || echo "  (could not restart via supervisor; restart it from the Instance Portal)"
-else
-  echo "Next: restart ComfyUI (Instance Portal -> restart comfyui, or: supervisorctl restart comfyui)"
+# Finalize: guarantee the UI comes up. The Vast template keeps ComfyUI + api-wrapper
+# PAUSED while /.provisioning exists; if any earlier step had wedged, the page would
+# "load forever". Clearing the flag and (re)starting the paused services unblocks it,
+# even when some downloads are still listed under "need attention". This runs
+# unconditionally — it is NOT gated behind success, so a failed item can't leave
+# the UI dark.
+if [ "$WHAT" != "models" ]; then
+  rm -f /.provisioning 2>/dev/null || true
+  if command -v supervisorctl >/dev/null 2>&1; then
+    say "Starting ComfyUI + api-wrapper"
+    supervisorctl update >/dev/null 2>&1 || true
+    supervisorctl restart comfyui api-wrapper >/dev/null 2>&1 \
+      || supervisorctl start comfyui api-wrapper >/dev/null 2>&1 \
+      || supervisorctl restart all >/dev/null 2>&1 \
+      || echo "  (start via Instance Portal if needed)"
+  else
+    echo "Next: restart ComfyUI (Instance Portal -> restart comfyui, or: supervisorctl restart comfyui)"
+  fi
 fi
-echo "Then open ComfyUI (port 8188) and load workflow_english.json."
+say "Done. Load workflow_english.json in ComfyUI."
