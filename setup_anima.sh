@@ -195,7 +195,10 @@ install_models () {
   civitai_lora 3191697 3072447   # urn:air:anima:lora:civitai:2828738@3191697+3072447
   civitai_lora 3062688 2941284   # urn:air:anima:lora:civitai:2724933@3062688+2941284
   civitai_lora 3202009 3083294   # urn:air:anima:lora:civitai:1979448@3202009+3083294
-  civitai_lora 3184772 3065310   # bold enhancer | urn:air:anima:lora:civitai:2823195@3184772+3065310
+  # "Anima Bold v1" — the workflow's LoRA stack references this EXACT name, so download it
+  # under that filename (explicit URL, more reliable than version-API name resolution).
+  civitai "https://civitai.com/api/download/models/3184772?fileId=3065310" \
+          "$COMFY_ROOT/models/loras/Anima Bold v1.safetensors"
   civitai_lora 3188441 3069074   # urn:air:anima:lora:civitai:2826118@3188441+3069074
 
   say "Shared text encoder + VAE (HuggingFace)"
