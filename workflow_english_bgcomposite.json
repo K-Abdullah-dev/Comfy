@@ -1483,7 +1483,10 @@
           "label": "image",
           "name": "Value",
           "type": "IMAGE",
-          "links": []
+          "links": [
+            2532,
+            2533
+          ]
         }
       ],
       "properties": {
@@ -7831,7 +7834,9 @@
         {
           "name": "MODEL",
           "type": "MODEL",
-          "links": []
+          "links": [
+            2519
+          ]
         }
       ],
       "properties": {
@@ -7862,14 +7867,16 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": null
+          "link": 2519
         }
       ],
       "outputs": [
         {
           "name": "MODEL",
           "type": "MODEL",
-          "links": []
+          "links": [
+            2524
+          ]
         }
       ],
       "properties": {
@@ -7901,7 +7908,10 @@
         {
           "name": "CLIP",
           "type": "CLIP",
-          "links": []
+          "links": [
+            2520,
+            2521
+          ]
         }
       ],
       "properties": {
@@ -7934,7 +7944,9 @@
         {
           "name": "VAE",
           "type": "VAE",
-          "links": []
+          "links": [
+            2529
+          ]
         }
       ],
       "properties": {
@@ -7964,14 +7976,16 @@
         {
           "name": "clip",
           "type": "CLIP",
-          "link": null
+          "link": 2520
         }
       ],
       "outputs": [
         {
           "name": "CONDITIONING",
           "type": "CONDITIONING",
-          "links": []
+          "links": [
+            2525
+          ]
         }
       ],
       "properties": {
@@ -8002,14 +8016,16 @@
         {
           "name": "clip",
           "type": "CLIP",
-          "link": null
+          "link": 2521
         }
       ],
       "outputs": [
         {
           "name": "CONDITIONING",
           "type": "CONDITIONING",
-          "links": []
+          "links": [
+            2526
+          ]
         }
       ],
       "properties": {
@@ -8030,8 +8046,8 @@
         5680
       ],
       "size": [
-        210,
-        60
+        280,
+        120
       ],
       "flags": {},
       "order": 0,
@@ -8041,7 +8057,9 @@
         {
           "name": "INT",
           "type": "INT",
-          "links": []
+          "links": [
+            2522
+          ]
         }
       ],
       "properties": {
@@ -8061,8 +8079,8 @@
         5760
       ],
       "size": [
-        210,
-        60
+        280,
+        120
       ],
       "flags": {},
       "order": 0,
@@ -8072,7 +8090,9 @@
         {
           "name": "INT",
           "type": "INT",
-          "links": []
+          "links": [
+            2523
+          ]
         }
       ],
       "properties": {
@@ -8102,7 +8122,7 @@
         {
           "name": "width",
           "type": "INT",
-          "link": null,
+          "link": 2522,
           "widget": {
             "name": "width"
           }
@@ -8110,7 +8130,7 @@
         {
           "name": "height",
           "type": "INT",
-          "link": null,
+          "link": 2523,
           "widget": {
             "name": "height"
           }
@@ -8120,7 +8140,9 @@
         {
           "name": "LATENT",
           "type": "LATENT",
-          "links": []
+          "links": [
+            2527
+          ]
         }
       ],
       "properties": {
@@ -8152,29 +8174,31 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": null
+          "link": 2524
         },
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": null
+          "link": 2525
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": null
+          "link": 2526
         },
         {
           "name": "latent_image",
           "type": "LATENT",
-          "link": null
+          "link": 2527
         }
       ],
       "outputs": [
         {
           "name": "LATENT",
           "type": "LATENT",
-          "links": []
+          "links": [
+            2528
+          ]
         }
       ],
       "properties": {
@@ -8210,19 +8234,22 @@
         {
           "name": "samples",
           "type": "LATENT",
-          "link": null
+          "link": 2528
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": null
+          "link": 2529
         }
       ],
       "outputs": [
         {
           "name": "IMAGE",
           "type": "IMAGE",
-          "links": []
+          "links": [
+            2530,
+            2531
+          ]
         }
       ],
       "properties": {
@@ -8240,8 +8267,8 @@
         5200
       ],
       "size": [
-        210,
-        60
+        280,
+        120
       ],
       "flags": {},
       "order": 0,
@@ -8250,7 +8277,7 @@
         {
           "name": "IMAGE",
           "type": "IMAGE",
-          "link": null
+          "link": 2530
         }
       ],
       "outputs": [
@@ -8288,7 +8315,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": null
+          "link": 2531
         }
       ],
       "outputs": [],
@@ -8308,8 +8335,8 @@
         5200
       ],
       "size": [
-        210,
-        60
+        280,
+        120
       ],
       "flags": {},
       "order": 0,
@@ -8318,7 +8345,7 @@
         {
           "name": "IMAGE",
           "type": "IMAGE",
-          "link": null
+          "link": 2532
         }
       ],
       "outputs": [
@@ -8356,7 +8383,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": null
+          "link": 2533
         }
       ],
       "outputs": [],
@@ -8376,8 +8403,8 @@
         5200
       ],
       "size": [
-        210,
-        60
+        280,
+        120
       ],
       "flags": {},
       "order": 0,
@@ -8387,7 +8414,10 @@
         {
           "name": "IMAGE",
           "type": "IMAGE",
-          "links": []
+          "links": [
+            2534,
+            2535
+          ]
         }
       ],
       "properties": {
@@ -8404,11 +8434,11 @@
       "type": "GetNode",
       "pos": [
         2500,
-        5300
+        5320
       ],
       "size": [
-        210,
-        60
+        280,
+        120
       ],
       "flags": {},
       "order": 0,
@@ -8418,7 +8448,10 @@
         {
           "name": "IMAGE",
           "type": "IMAGE",
-          "links": []
+          "links": [
+            2536,
+            2537
+          ]
         }
       ],
       "properties": {
@@ -8438,8 +8471,8 @@
         5200
       ],
       "size": [
-        260,
-        150
+        280,
+        120
       ],
       "flags": {},
       "order": 0,
@@ -8448,7 +8481,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": null
+          "link": 2534
         }
       ],
       "outputs": [
@@ -8460,7 +8493,9 @@
         {
           "name": "mask",
           "type": "MASK",
-          "links": []
+          "links": [
+            2539
+          ]
         }
       ],
       "properties": {
@@ -8485,8 +8520,8 @@
         5200
       ],
       "size": [
-        210,
-        130
+        280,
+        120
       ],
       "flags": {},
       "order": 0,
@@ -8495,19 +8530,21 @@
         {
           "name": "image_target",
           "type": "IMAGE",
-          "link": null
+          "link": 2535
         },
         {
           "name": "image_ref",
           "type": "IMAGE",
-          "link": null
+          "link": 2536
         }
       ],
       "outputs": [
         {
           "name": "image",
           "type": "IMAGE",
-          "links": []
+          "links": [
+            2538
+          ]
         }
       ],
       "properties": {
@@ -8529,8 +8566,8 @@
         5200
       ],
       "size": [
-        270,
-        150
+        280,
+        120
       ],
       "flags": {},
       "order": 0,
@@ -8539,24 +8576,26 @@
         {
           "name": "destination",
           "type": "IMAGE",
-          "link": null
+          "link": 2537
         },
         {
           "name": "source",
           "type": "IMAGE",
-          "link": null
+          "link": 2538
         },
         {
           "name": "mask",
           "type": "MASK",
-          "link": null
+          "link": 2539
         }
       ],
       "outputs": [
         {
           "name": "IMAGE",
           "type": "IMAGE",
-          "links": []
+          "links": [
+            2540
+          ]
         }
       ],
       "properties": {
@@ -9793,7 +9832,7 @@
     },
     {
       "id": 9002,
-      "title": "② Generate Background — Krea2 + anime-in-real LoRA (run, review)",
+      "title": "② Generate Background — Krea2 + anime-in-real LoRA",
       "bounding": [
         -40,
         5120,
@@ -9805,7 +9844,7 @@
     },
     {
       "id": 9003,
-      "title": "③ Stitch → becomes Base Image (then confirm + upscale as usual)",
+      "title": "③ Stitch → becomes Base Image",
       "bounding": [
         2460,
         5120,
