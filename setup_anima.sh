@@ -162,6 +162,15 @@ install_nodes () {
   for r in "$COMFY_ROOT"/custom_nodes/*/requirements.txt; do
     [ -f "$r" ] && "${PIP[@]}" install -r "$r" >/dev/null 2>&1 || true
   done
+  # Lora-Manager first-run gate: by default it holds the library scan until you confirm
+  # a welcome page, so with no persistent volume the node loads EMPTY every boot and needs
+  # repeated refreshes. Pre-seed its settings (portable mode) to skip the gate -> it scans
+  # on startup and the node populates on its own.
+  local lm="$COMFY_ROOT/custom_nodes/ComfyUI-Lora-Manager"
+  if [ -d "$lm" ]; then
+    printf '%s\n' '{ "use_portable_settings": true, "initial_scan_completed": true }' > "$lm/settings.json"
+    echo "  Lora-Manager first-run gate pre-cleared (scans on boot, no welcome-page wait)"
+  fi
   echo "  (Any still-missing node: open ComfyUI-Manager -> Install Missing Custom Nodes.)"
 }
 
