@@ -3146,7 +3146,7 @@
       },
       "widgets_values": [
         true,
-        false
+        true
       ],
       "widgets_values_named": {
         "switch": true,

@@ -118,11 +118,31 @@ print(n)" 2>/dev/null)
 }
 
 clone () {
-  local url="$1" name dir; name="$(basename "$url" .git)"; dir="$COMFY_ROOT/custom_nodes/$name"
+  # clone <url> [ref]   -> ref is an optional tag or commit SHA to PIN to.
+  # Pinning matters: this workflow + the Aaalice A-panel were authored against a
+  # specific era of these packs (~2026-08-21). Booting the packs' default branch
+  # pulls newer versions whose node interfaces have drifted, which crashes the
+  # Lora Loader and kills the A-panel icon. Pins freeze the stack so every boot
+  # is identical. See CLAUDE.md "Pinned versions" for the why behind each ref.
+  local url="$1" ref="${2:-}" name dir; name="$(basename "$url" .git)"; dir="$COMFY_ROOT/custom_nodes/$name"
   if [ -d "$dir" ]; then echo "  SKIP (exists): $name"; return 0; fi
-  echo "  CLONE: $name"
-  # Abort a stalled clone (low-speed guard + 15-min hard cap) so it can't wedge provisioning.
-  if GIT_HTTP_LOW_SPEED_LIMIT=2048 GIT_HTTP_LOW_SPEED_TIME=120 timeout 900 git clone --depth 1 "$url" "$dir"; then
+  echo "  CLONE: $name${ref:+ @ $ref}"
+  local ok=0
+  # Abort a stalled transfer (low-speed guard + 15-min hard cap) so it can't wedge provisioning.
+  if [ -n "$ref" ]; then
+    # Pinned: shallow-fetch the exact tag/commit (GitHub allows fetch-by-SHA), no full history.
+    mkdir -p "$dir"
+    if ( cd "$dir" && git init -q && git remote add origin "$url" \
+         && GIT_HTTP_LOW_SPEED_LIMIT=2048 GIT_HTTP_LOW_SPEED_TIME=120 timeout 900 git fetch --depth 1 -q origin "$ref" \
+         && git checkout -q FETCH_HEAD ); then ok=1; else rm -rf "$dir"; fi
+  fi
+  if [ "$ok" = 0 ]; then
+    if GIT_HTTP_LOW_SPEED_LIMIT=2048 GIT_HTTP_LOW_SPEED_TIME=120 timeout 900 git clone --depth 1 "$url" "$dir"; then
+      [ -n "$ref" ] && echo "  !! could not pin $name to $ref — fell back to default branch (may drift!)"
+      ok=1
+    fi
+  fi
+  if [ "$ok" = 1 ]; then
     [ -f "$dir/requirements.txt" ] && { "${PIP[@]}" install -r "$dir/requirements.txt" || { echo "  !! requirements failed: $name"; FAILS+=("deps: $name"); }; }
     [ -f "$dir/install.py" ] && ( cd "$dir" && "$PY" install.py ) || true
   else echo "  !! clone failed (or timed out): $url"; FAILS+=("node: $url"); fi
@@ -135,11 +155,11 @@ install_nodes () {
   "${PIP[@]}" install opencv-python-headless piexif numpy pillow scipy || echo "  !! shared deps install hiccup"
   # --- exact pack list, derived from the workflow's declared node sources ---
   clone https://github.com/ltdrdata/ComfyUI-Manager            # GUI node/model manager
-  clone https://github.com/Aaalice233/ComfyUI-Aaalice-Workflow-Hub  # Workflow Hub: subscribe/download Aaalice's OFFICIAL workflows + their exact (locked) node deps
-  clone https://github.com/Aaalice233/ComfyUI-Aaalice-Nodes    # PromptSelector, QuickGroupManager, BooruGallery (core of the workflow)
-  clone https://github.com/Aaalice233/ComfyUI-Aaalice-Image-Picker  # AaaliceImagePicker
+  clone https://github.com/Aaalice233/ComfyUI-Aaalice-Workflow-Hub 941a9ea08e60e3714f74382c605f5ae8b5b7ca9a  # Workflow Hub (pinned ~2026-08-31)
+  clone https://github.com/Aaalice233/ComfyUI-Aaalice-Nodes    24a879a85d4da23a8875429324066129c6cb07df  # PromptSelector/QuickGroupManager/BooruGallery — PINNED to the workflow's newest node stamp (2026-08-21)
+  clone https://github.com/Aaalice233/ComfyUI-Aaalice-Image-Picker 42df5d3bedf2155da679f078f31de1e7426a41de  # AaaliceImagePicker — PINNED to the workflow's stamp
   clone https://github.com/yawiii/ComfyUI-Prompt-Assistant     # PromptExpand, ImageCaptionNode
-  clone https://github.com/willmiao/ComfyUI-Lora-Manager       # Lora Loader (LoraManager) + trigger words
+  clone https://github.com/willmiao/ComfyUI-Lora-Manager        v1.2.1  # Lora Loader (LoraManager) — PINNED v1.2.1: the version the workflow + A-panel were built on; main drifts and crashes
   clone https://github.com/LoganBooker/SesquiLSR               # SesquiLatentUpscale (dual-sampler base)
   clone https://github.com/harukimix/KreaSeedVarianceEnhancer  # KreaSeedVarianceEnhancer
   clone https://github.com/luxdelux7/ComfyUI-Forbidden-Vision  # face refine
