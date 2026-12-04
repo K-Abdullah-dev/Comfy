@@ -10521,7 +10521,7 @@
                 "widget": {
                   "name": "text"
                 },
-                "link": 1555
+                "link": 1813
               }
             ],
             "outputs": [
@@ -10615,7 +10615,7 @@
                 "name": "STRING",
                 "type": "STRING",
                 "links": [
-                  1554
+                  1813
                 ]
               }
             ],
@@ -11368,7 +11368,7 @@
                 "widget": {
                   "name": "string_b"
                 },
-                "link": 1554
+                "link": null
               }
             ],
             "outputs": [
@@ -11376,9 +11376,7 @@
                 "localized_name": "STRING",
                 "name": "STRING",
                 "type": "STRING",
-                "links": [
-                  1555
-                ]
+                "links": []
               }
             ],
             "properties": {
@@ -11629,28 +11627,20 @@
             "type": "STRING"
           },
           {
-            "id": 1554,
-            "origin_id": 282,
-            "origin_slot": 0,
-            "target_id": 1078,
-            "target_slot": 1,
-            "type": "STRING"
-          },
-          {
-            "id": 1555,
-            "origin_id": 1078,
-            "origin_slot": 0,
-            "target_id": 52,
-            "target_slot": 1,
-            "type": "STRING"
-          },
-          {
             "id": 1812,
             "origin_id": 752,
             "origin_slot": 0,
             "target_id": -20,
             "target_slot": 4,
             "type": "CLIP"
+          },
+          {
+            "id": 1813,
+            "origin_id": 282,
+            "origin_slot": 0,
+            "target_id": 52,
+            "target_slot": 1,
+            "type": "STRING"
           }
         ],
         "extra": {}
