@@ -67,6 +67,7 @@ Pins freeze the stack. Pins live in `setup_anima.sh`'s `install_nodes` via
 | ComfyUI-Aaalice-Nodes | **commit `24a879a8`** (2026-08-21) | Newest node stamp present in the workflow. Later commits changed ResolutionPreset's interface. |
 | ComfyUI-Aaalice-Image-Picker | **commit `42df5d3b`** | The stamp the workflow carries. |
 | ComfyUI-Aaalice-Workflow-Hub | **commit `941a9ea0`** (~08-31) | Determinism; the Hub is a toolbar tool, not interface-coupled, so approximate is fine. |
+| Comfyui-Anima-Tools | **commit `0aeab652`** (v3.4.2) | Zero-dependency pack used by the animatools workflow variant (pickers + Multi LoRA Loader). Pinned like everything else. |
 
 How to re-derive a pin if the workflow is ever rebuilt: read each node's
 `properties.ver` (a commit SHA) in the workflow JSON, map SHAs→dates in that pack's git
@@ -77,6 +78,42 @@ warning if the ref can't be fetched.
 
 Still unpinned (pin later when a fully-clean boot is confirmed): the Vast image tag
 (`vastai/comfy:v0.46.0-cuda-13.2-py312`), the ComfyUI frontend version, and the model set.
+
+## Two workflow variants (pick in the UI — no Vast env change)
+
+One deploy (`setup_anima.sh all`) installs everything and ships **both** workflows into
+`user/default/workflows`, so you switch in ComfyUI's Workflows panel, never by editing
+Vast env vars:
+
+- **`workflow_english.json`** — the original: Aaalice + pinned LoraManager + full A panel
+  (rich LoRA card). Use this when you want the A-panel LoRA workflow.
+- **`workflow_english_animatools.json`** — LoraManager removed; **Anima-Tools** drives it:
+  - LoRAs via **two `Anima Multi LoRA Loader` nodes** (one per dual pass) feeding the
+    existing `Model_Lora_1` / `Model_Lora_2` channels, so the dual-pass split still works.
+    ⚠️ The Anima loader is **MODEL-only** — it doesn't touch CLIP, so `Clip_Lora_1/2`
+    carry the base CLIP and LoRA *clip-side* training won't apply (negligible for most
+    anime LoRAs). The LoRA trigger/syntax channels are fed empty strings.
+  - Prompt via a chain of **Anima tag selectors** (Artist→Character→Clothing→Background→
+    Pose) inserted between node **168** (the free-text box, which keeps the **default
+    prompt**) and `Set_[Prompt]MainPrompt-Positive`. The old Aaalice prompt selectors
+    (724/725/1194), BooruGallery (734) and its preview sinks (419/420) were **removed**;
+    their orphaned string channels are rewired to a single empty-string node (FixedWords-
+    Prefix/Suffix, GalleryPrompt, the OC `value` input). The `[Image]GalleryImage` channel
+    (Set 171 + its Get 984) was removed entirely: it had only been an *override* on slot 0
+    of the Interrogation subgraph's rgthree Any Switch. With it gone, the interrogator
+    reads the image piped into the subgraph (`ImagePass`, slot 1) — i.e. it **still works**,
+    on the real image, exactly as it did whenever no gallery image was picked.
+  - The only LoraManager node left is the benign **Metadata Overwrite** (1350) in Face
+    Refine, fed empty — it just stamps PNG metadata, never touches generation.
+  - **A panel:** the rich LoRA card can't show the Anima loader (card is LoraManager-only).
+    The Anima nodes bind to quick-access only as plain controls via the generic adapter,
+    and that binding is best created live on the box (the panel's own "add control"),
+    not hand-authored — a malformed `extra.aaaliceSidebar` can disturb the panel.
+
+The old **bg-composite** path (`ENABLE_BG_COMPOSITE`, `workflow_english_bgcomposite.json`,
+the Krea2 extras) and the **pose-selector** startup (`setup_anima_advanced.sh` /
+`AnimaAdvancedV10_PosePicker.json`) were retired from startup. Those files stay in the repo
+but are no longer deployed.
 
 ## LoRA stacks & the dual-pass split
 
@@ -112,14 +149,12 @@ the precise tool.
 
 ## Repo files
 
-- `setup_anima.sh` — main deploy (Aaalice English workflow). `all | nodes | models |
-  workflows`. Pins live in `install_nodes`. `ENABLE_BG_COMPOSITE=1` opts into the
-  (abandoned) bg-composite extras.
-- `setup_anima_advanced.sh` — same hardening, AnimaAdvancedV10 deploy.
-- `workflow_english.json` — the standard default workflow (latest Aaalice, translated,
-  MiaoMiao base). This is what `install_workflows` ships.
-- `workflow_english_bgcomposite.json` — bg-composite variant (feature abandoned; kept).
-- `AnimaAdvancedV10.json`, `AnimaAdvancedV10_PosePicker.json`, `PromptSwitch_EN.json`.
+- `setup_anima.sh` — the single deploy. `all | nodes | models | workflows`. Pins live in
+  `install_nodes`; `install_workflows` ships BOTH variants (no env flags anymore).
+- `workflow_english.json` — original variant (Aaalice + LoraManager + A panel), MiaoMiao base.
+- `workflow_english_animatools.json` — Anima-Tools variant (see "Two workflow variants").
+- `setup_anima_advanced.sh`, `AnimaAdvancedV10*.json`, `workflow_english_bgcomposite.json`,
+  `PromptSwitch_EN.json` — retired from startup; kept in repo for reference, not deployed.
 
 ## Runbook — when a boot breaks
 

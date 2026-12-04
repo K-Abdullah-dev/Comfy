@@ -46,12 +46,11 @@ CURL_OPTS=(--fail -L --connect-timeout 30 --speed-limit 2048 --speed-time 120 --
 # Small API/metadata calls: short, bounded, a couple of retries.
 API_OPTS=(--fail --connect-timeout 15 --max-time 45 --retry 2 --retry-delay 3)
 
-# Opt-in: set ENABLE_BG_COMPOSITE=1 on the box to ALSO install the Krea2 background +
-# stitch extras (Easy-Use pack for BEN2 removal, Krea2-Turbo base + encoder, the
-# anime-in-real LoRA, and workflow_english_bgcomposite.json). Off by default so the
-# plain Aaalice boot stays lean (~12GB of Krea2 only downloads when you ask for it).
-BGCOMP="${ENABLE_BG_COMPOSITE:-}"
-[ -n "$BGCOMP" ] && echo "BG-composite extras: ENABLED"
+# This one deploy ships BOTH workflow variants into ComfyUI so you pick in the UI with
+# no Vast env changes: workflow_english.json (Aaalice + LoraManager + full A-panel) and
+# workflow_english_animatools.json (LoraManager swapped for Anima-Tools; prompt tooling
+# replaced by Anima-Tools pickers). The old bg-composite + pose-selector startup paths
+# were retired. See CLAUDE.md.
 
 # ---- generic HF / direct fetch: skip if present, resume, hard-fail clean ----
 fetch () {
@@ -125,9 +124,23 @@ clone () {
   # Lora Loader and kills the A-panel icon. Pins freeze the stack so every boot
   # is identical. See CLAUDE.md "Pinned versions" for the why behind each ref.
   local url="$1" ref="${2:-}" name dir; name="$(basename "$url" .git)"; dir="$COMFY_ROOT/custom_nodes/$name"
-  if [ -d "$dir" ]; then echo "  SKIP (exists): $name"; return 0; fi
-  echo "  CLONE: $name${ref:+ @ $ref}"
   local ok=0
+  # If a copy already exists (the Vast image ships several custom nodes, incl. LoraManager):
+  #   - unpinned pack -> keep it, SKIP.
+  #   - PINNED pack   -> force it to the exact ref; do NOT trust the image's version, because
+  #     a drifted LoraManager/Aaalice is exactly what breaks the workflow (loras/text, etc.).
+  if [ -d "$dir" ]; then
+    if [ -z "$ref" ]; then echo "  SKIP (exists): $name"; return 0; fi
+    if ( cd "$dir" && git rev-parse --git-dir >/dev/null 2>&1 \
+         && GIT_HTTP_LOW_SPEED_LIMIT=2048 GIT_HTTP_LOW_SPEED_TIME=120 timeout 900 git fetch --depth 1 -q origin "$ref" \
+         && git checkout -q FETCH_HEAD ); then
+      echo "  RE-PINNED (existing): $name @ $ref"; ok=1
+    else
+      echo "  existing $name can't be pinned to $ref — re-cloning"; rm -rf "$dir"
+    fi
+  fi
+  [ "$ok" = 1 ] && { [ -f "$dir/requirements.txt" ] && { "${PIP[@]}" install -r "$dir/requirements.txt" || { echo "  !! requirements failed: $name"; FAILS+=("deps: $name"); }; }; [ -f "$dir/install.py" ] && ( cd "$dir" && "$PY" install.py ) || true; return 0; }
+  echo "  CLONE: $name${ref:+ @ $ref}"
   # Abort a stalled transfer (low-speed guard + 15-min hard cap) so it can't wedge provisioning.
   if [ -n "$ref" ]; then
     # Pinned: shallow-fetch the exact tag/commit (GitHub allows fetch-by-SHA), no full history.
@@ -169,9 +182,7 @@ install_nodes () {
   clone https://github.com/ltdrdata/ComfyUI-Impact-Pack        # ImpactIfNone (needs cv2)
   clone https://github.com/kijai/ComfyUI-KJNodes               # SetNode/GetNode, ColorMatch, ModelPassThrough
   clone https://github.com/rgthree/rgthree-comfy               # Any Switch, Image Comparer
-  if [ -n "$BGCOMP" ]; then
-    clone https://github.com/yolain/ComfyUI-Easy-Use           # easy imageRemBg (BEN2) — bg-composite variant
-  fi
+  clone https://github.com/nregret/Comfyui-Anima-Tools.git     0aeab65241893d9783946892c8b215f09f96ab27  # Anima-Tools (PINNED v3.4.2): artist/char/clothing/bg/pose pickers + Danbooru + own Multi LoRA Loader — used by the animatools workflow variant
   # NOTE: the workflow also references nvidia-rtx-vsr-pro / storyAura/DLSS5-Comfyui
   # (the "NvidiaUpscale" group). Those are Windows + RTX-desktop DLSS nodes and do NOT
   # run on a Linux cloud GPU, so they are intentionally NOT installed. Leave that group
@@ -198,8 +209,7 @@ install_workflows () {
   say "Workflow — drop into ComfyUI's panel folder (user/default/workflows)"
   local wdir="$COMFY_ROOT/user/default/workflows" base="https://raw.githubusercontent.com/K-Abdullah-dev/Comfy/main"
   mkdir -p "$wdir"
-  local wfs=(workflow_english.json)
-  [ -n "$BGCOMP" ] && wfs+=(workflow_english_bgcomposite.json)
+  local wfs=(workflow_english.json workflow_english_animatools.json)
   for wf in "${wfs[@]}"; do
     echo "  GET: workflows/$wf"
     if ! curl -sL "${API_OPTS[@]}" -o "$wdir/$wf" "$base/$wf"; then
@@ -276,18 +286,6 @@ install_models () {
   else
     echo "  SKIP (exists)"
   fi
-
-  if [ -n "$BGCOMP" ]; then
-    say "BG-composite extras — Krea2-Turbo base + encoder (HF) + anime-in-real LoRA (CivitAI)"
-    # For workflow_english_bgcomposite.json: the background pass runs on Krea2-Turbo-INT8.
-    fetch "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_int8_convrot.safetensors" \
-          "$COMFY_ROOT/models/diffusion_models/krea2_turbo_int8_convrot.safetensors"
-    fetch "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors" \
-          "$COMFY_ROOT/models/text_encoders/qwen3vl_4b_fp8_scaled.safetensors"
-    # anime-in-real v2.0 (Krea2) LoRA — CivitAI model version 3341474 (primary file).
-    civitai "https://civitai.com/api/download/models/3341474" \
-            "$COMFY_ROOT/models/loras/Krea_2_in_real_krea2_3320272_epoch_20.safetensors"
-  fi
 }
 
 # -------------------------------------------------------------------- run
@@ -328,4 +326,4 @@ if [ "$WHAT" != "models" ]; then
     echo "Next: restart ComfyUI (Instance Portal -> restart comfyui, or: supervisorctl restart comfyui)"
   fi
 fi
-say "Done. Load workflow_english.json in ComfyUI."
+say "Done. In ComfyUI's Workflows panel, pick workflow_english.json (LoraManager + A-panel) or workflow_english_animatools.json (Anima-Tools)."
