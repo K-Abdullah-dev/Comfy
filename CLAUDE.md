@@ -68,6 +68,7 @@ Pins freeze the stack. Pins live in `setup_anima.sh`'s `install_nodes` via
 | ComfyUI-Aaalice-Image-Picker | **commit `42df5d3b`** | The stamp the workflow carries. |
 | ComfyUI-Aaalice-Workflow-Hub | **commit `941a9ea0`** (~08-31) | Determinism; the Hub is a toolbar tool, not interface-coupled, so approximate is fine. |
 | Comfyui-Anima-Tools | **commit `0aeab652`** (v3.4.2) | Zero-dependency pack used by the animatools workflow variant (pickers + Multi LoRA Loader). Pinned like everything else. |
+| ComfyUI-Easy-Use | **commit `f141539`** (2026-11-20) | Drives `workflow_english_xyplot.json`: `easy diffusionModelLoader` (the Anima/Qwen loader) + `easy XYPlotAdvanced` + `easy fullkSampler`. Pinned to a recent commit (it's independent of the authored-2026-08 stack; needs a version new enough to have the Anima diffusion-model loader). |
 
 How to re-derive a pin if the workflow is ever rebuilt: read each node's
 `properties.ver` (a commit SHA) in the workflow JSON, map SHAs→dates in that pack's git
@@ -79,14 +80,25 @@ warning if the ref can't be fetched.
 Still unpinned (pin later when a fully-clean boot is confirmed): the Vast image tag
 (`vastai/comfy:v0.46.0-cuda-13.2-py312`), the ComfyUI frontend version, and the model set.
 
-## Two workflow variants (pick in the UI — no Vast env change)
+## Workflow variants (pick in the UI — no Vast env change)
 
-One deploy (`setup_anima.sh all`) installs everything and ships **both** workflows into
+One deploy (`setup_anima.sh all`) installs everything and ships the shipped workflows into
 `user/default/workflows`, so you switch in ComfyUI's Workflows panel, never by editing
-Vast env vars:
+Vast env vars. **Shipped: `workflow_english_animatools.json` (main) + `workflow_english_xyplot.json`.**
 
 - **`workflow_english.json`** — the original: Aaalice + pinned LoraManager + full A panel
-  (rich LoRA card). Use this when you want the A-panel LoRA workflow.
+  (rich LoRA card). **NO LONGER SHIPPED** (removed from `install_workflows` 2026-12-05 —
+  deemed unstable). Kept in the repo for reference; not deployed.
+- **`workflow_english_xyplot.json`** — A1111-style XY parameter grid on the same
+  MiaoMiao/Anima base, driven by **ComfyUI-Easy-Use** (pinned). 5 nodes:
+  `easy diffusionModelLoader` (model `miaomiaoHaremAnima.safetensors`, vae `qwen_image_vae.safetensors`,
+  clip `qwen_3_06b_base.safetensors`) → `easy XYPlotAdvanced` (X = `easy XYInputs: CFG Scale`,
+  Y = `easy XYInputs: Steps`) → `easy fullkSampler` (image_output `Save`). The sampler reads
+  the xyplot out of the pipe (`pipe.loader_settings["xyplot"]`, see Easy-Use `samplers.py`),
+  so wiring is loader→XYPlotAdvanced→sampler. Defaults match the main workflow's base
+  sampler (euler/simple, 20 steps, CFG 8); edit the prompt in the loader and the sweep
+  ranges in the X/Y nodes. Separate from the Anima graph on purpose: the XY packs only plot
+  through their own sampler, which can't drive the Aaalice DualSampler subgraph.
 - **`workflow_english_animatools.json`** — LoraManager removed; **Anima-Tools** drives it:
   - LoRAs via **two `Anima Multi LoRA Loader` nodes** (one per dual pass) feeding the
     existing `Model_Lora_1` / `Model_Lora_2` channels, so the dual-pass split still works.
@@ -152,7 +164,9 @@ the precise tool.
 - `setup_anima.sh` — the single deploy. `all | nodes | models | workflows`. Pins live in
   `install_nodes`; `install_workflows` ships BOTH variants (no env flags anymore).
 - `workflow_english.json` — original variant (Aaalice + LoraManager + A panel), MiaoMiao base.
-- `workflow_english_animatools.json` — Anima-Tools variant (see "Two workflow variants").
+  **Kept in repo but no longer shipped** (removed from `install_workflows`, unstable).
+- `workflow_english_animatools.json` — Anima-Tools variant, the shipped main workflow.
+- `workflow_english_xyplot.json` — A1111-style XY parameter grid (Easy-Use), shipped.
 - `setup_anima_advanced.sh`, `AnimaAdvancedV10*.json`, `workflow_english_bgcomposite.json`,
   `PromptSwitch_EN.json` — retired from startup; kept in repo for reference, not deployed.
 

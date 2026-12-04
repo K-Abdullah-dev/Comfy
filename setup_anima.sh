@@ -46,11 +46,13 @@ CURL_OPTS=(--fail -L --connect-timeout 30 --speed-limit 2048 --speed-time 120 --
 # Small API/metadata calls: short, bounded, a couple of retries.
 API_OPTS=(--fail --connect-timeout 15 --max-time 45 --retry 2 --retry-delay 3)
 
-# This one deploy ships BOTH workflow variants into ComfyUI so you pick in the UI with
-# no Vast env changes: workflow_english.json (Aaalice + LoraManager + full A-panel) and
-# workflow_english_animatools.json (LoraManager swapped for Anima-Tools; prompt tooling
-# replaced by Anima-Tools pickers). The old bg-composite + pose-selector startup paths
-# were retired. See CLAUDE.md.
+# This one deploy ships the workflow variants into ComfyUI so you pick in the UI with no
+# Vast env changes: workflow_english_animatools.json (the main workflow — LoraManager
+# swapped for Anima-Tools; prompt tooling replaced by Anima-Tools pickers) and
+# workflow_english_xyplot.json (A1111-style XY parameter grid via Easy-Use, on the same
+# MiaoMiao/Anima base). workflow_english.json (Aaalice + LoraManager + A-panel) is kept in
+# the repo but NO LONGER shipped — it's the unstable variant. The old bg-composite +
+# pose-selector startup paths were retired. See CLAUDE.md.
 
 # ---- generic HF / direct fetch: skip if present, resume, hard-fail clean ----
 fetch () {
@@ -183,6 +185,7 @@ install_nodes () {
   clone https://github.com/kijai/ComfyUI-KJNodes               # SetNode/GetNode, ColorMatch, ModelPassThrough
   clone https://github.com/rgthree/rgthree-comfy               # Any Switch, Image Comparer
   clone https://github.com/nregret/Comfyui-Anima-Tools.git     0aeab65241893d9783946892c8b215f09f96ab27  # Anima-Tools (PINNED v3.4.2): artist/char/clothing/bg/pose pickers + Danbooru + own Multi LoRA Loader — used by the animatools workflow variant
+  clone https://github.com/yolain/ComfyUI-Easy-Use             f141539dfea4e69ac742967d5380cf97d60c007d  # Easy-Use (PINNED 2026-11-20): drives workflow_english_xyplot.json — easy diffusionModelLoader (Anima/Qwen) + XYPlotAdvanced + fullkSampler for A1111-style parameter grids
   # NOTE: the workflow also references nvidia-rtx-vsr-pro / storyAura/DLSS5-Comfyui
   # (the "NvidiaUpscale" group). Those are Windows + RTX-desktop DLSS nodes and do NOT
   # run on a Linux cloud GPU, so they are intentionally NOT installed. Leave that group
@@ -209,7 +212,9 @@ install_workflows () {
   say "Workflow — drop into ComfyUI's panel folder (user/default/workflows)"
   local wdir="$COMFY_ROOT/user/default/workflows" base="https://raw.githubusercontent.com/K-Abdullah-dev/Comfy/main"
   mkdir -p "$wdir"
-  local wfs=(workflow_english.json workflow_english_animatools.json)
+  # workflow_english.json (Aaalice + LoraManager + A-panel) is kept in the repo but NO LONGER
+  # SHIPPED — it's the unstable variant. Ship the Anima-Tools main workflow + the XY-plot sweep.
+  local wfs=(workflow_english_animatools.json workflow_english_xyplot.json)
   for wf in "${wfs[@]}"; do
     echo "  GET: workflows/$wf"
     if ! curl -sL "${API_OPTS[@]}" -o "$wdir/$wf" "$base/$wf"; then
@@ -326,4 +331,4 @@ if [ "$WHAT" != "models" ]; then
     echo "Next: restart ComfyUI (Instance Portal -> restart comfyui, or: supervisorctl restart comfyui)"
   fi
 fi
-say "Done. In ComfyUI's Workflows panel, pick workflow_english.json (LoraManager + A-panel) or workflow_english_animatools.json (Anima-Tools)."
+say "Done. In ComfyUI's Workflows panel, pick workflow_english_animatools.json (main, Anima-Tools) or workflow_english_xyplot.json (XY parameter grid)."
