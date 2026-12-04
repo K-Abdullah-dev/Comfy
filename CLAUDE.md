@@ -178,6 +178,24 @@ the precise tool.
    --remote-header-name` refuses to overwrite existing files.
 8. **DLSS / NvidiaUpscale group** is Windows/RTX-desktop only — leave it muted; it won't
    run on a Linux cloud GPU and is intentionally not installed.
+9. **animatools: `StringConcatenate` → "sequence item 0: expected str instance, NoneType
+   found"** (base gen fine, but latent-upscale / face-refine / seedvr pass crashes). Root
+   cause is NOT the empty-string source node — a *direct* `GetNode` of an empty channel
+   returns `""` (that's why the base pass and FixedWords work). The culprit is the
+   `ComfySwitchNode` the workflow puts between each per-pass `Get_[Prompt]LoraTrigger_*`
+   and its "append trigger words" `StringConcatenate`: its `switch` boolean is a subgraph
+   input (`-10:20`, the per-pass "Use LoraStack_2" bool) that is **unconnected at the
+   instance**, so the switch emits `None`, and the concat chokes. Because the animatools
+   variant has no trigger words, the whole append-trigger branch is dead weight. Fix =
+   bypass it per sampler/refine subgraph: repoint the concat's *output consumer* straight
+   to that subgraph's `Get_[Prompt]FinalPositive` (the real prompt), which orphans the
+   concat + switch + trigger Gets (ComfyUI prunes orphans, so they stop executing). Done
+   for all 6 passes (Pipeline Get instances `884e842d`/`c0e10b06`/`72e27bb9`/`3a0b7095`/
+   `9d26e6ff` + Face Refine `c7e61d3a`; the base `7ec58db4` was handled earlier). The one
+   non-concat consumer, Face-Refine Metadata Overwrite (1350) `loras` slot, was repointed
+   past switch 1360 to the direct `Get_[Pipeline]LoraStackSyntax_1` (→ `""`). Re-derive
+   with: find every live `StringConcatenate` whose input traces through a `ComfySwitchNode`
+   to a dead-channel Get, and bypass it.
 
 When a boot is fully clean end-to-end, that's the moment to freeze the remaining unpinned
 pieces (image tag, frontend, models) and this file becomes the single source of truth.
