@@ -1,5 +1,5 @@
 {
- "id": "hades-anima-0001",
+ "id": "fd993c7c-a3e2-4e71-97cf-c89367fc36c4",
  "revision": 0,
  "last_node_id": 74,
  "last_link_id": 124,
@@ -620,8 +620,8 @@
    "widgets_values": [
     3600,
     "send none",
+    "fd993c7c-a3e2-4e71-97cf-c89367fc36c4",
     "Tap the image, then Send to continue. Cancel = discard, then press Run for a new one.",
-    "",
     "",
     "",
     "",
