@@ -1,8 +1,8 @@
 {
  "id": "hades-anima-0001",
  "revision": 0,
- "last_node_id": 58,
- "last_link_id": 104,
+ "last_node_id": 74,
+ "last_link_id": 124,
  "nodes": [
   {
    "id": 1,
@@ -504,7 +504,8 @@
      "name": "decoded_image",
      "type": "IMAGE",
      "links": [
-      11
+      11,
+      114
      ]
     },
     {
@@ -577,8 +578,7 @@
      "name": "images",
      "type": "IMAGE",
      "links": [
-      13,
-      43
+      113
      ]
     },
     {
@@ -799,7 +799,7 @@
      "name": "image",
      "type": "IMAGE",
      "links": [
-      23
+      116
      ]
     },
     {
@@ -1035,7 +1035,7 @@
      "name": "image",
      "type": "IMAGE",
      "links": [
-      33
+      118
      ]
     },
     {
@@ -1269,11 +1269,7 @@
      "name": "image",
      "type": "IMAGE",
      "links": [
-      42,
-      44,
-      45,
-      50,
-      70
+      120
      ]
     },
     {
@@ -1429,7 +1425,7 @@
    ],
    "flags": {},
    "order": 21,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "image",
@@ -1483,7 +1479,7 @@
    ],
    "flags": {},
    "order": 22,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "width",
@@ -1554,7 +1550,7 @@
    ],
    "flags": {},
    "order": 23,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "image",
@@ -1598,7 +1594,7 @@
    ],
    "flags": {},
    "order": 24,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "image",
@@ -1644,7 +1640,7 @@
    ],
    "flags": {},
    "order": 25,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "input",
@@ -1704,7 +1700,7 @@
    ],
    "flags": {},
    "order": 26,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "input",
@@ -1754,7 +1750,7 @@
    ],
    "flags": {},
    "order": 27,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "images",
@@ -1801,7 +1797,7 @@
    ],
    "flags": {},
    "order": 28,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "resized_images",
@@ -1842,7 +1838,7 @@
    ],
    "flags": {},
    "order": 29,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "label": "Paired VAE Name",
@@ -1900,7 +1896,7 @@
    ],
    "flags": {},
    "order": 30,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "pixels",
@@ -1957,7 +1953,7 @@
    ],
    "flags": {},
    "order": 31,
-   "mode": 4,
+   "mode": 0,
    "showAdvanced": false,
    "inputs": [
     {
@@ -2018,7 +2014,7 @@
    ],
    "flags": {},
    "order": 32,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "model",
@@ -2073,7 +2069,7 @@
    ],
    "flags": {},
    "order": 33,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "model",
@@ -2150,7 +2146,7 @@
    ],
    "flags": {},
    "order": 34,
-   "mode": 4,
+   "mode": 0,
    "showAdvanced": false,
    "inputs": [
     {
@@ -2207,7 +2203,7 @@
    ],
    "flags": {},
    "order": 35,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "images",
@@ -2269,7 +2265,7 @@
    ],
    "flags": {},
    "order": 36,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "images",
@@ -2317,7 +2313,7 @@
    ],
    "flags": {},
    "order": 37,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "images",
@@ -2348,7 +2344,7 @@
    ],
    "flags": {},
    "order": 38,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "image_a",
@@ -2393,15 +2389,14 @@
    ],
    "flags": {},
    "order": 39,
-   "mode": 4,
+   "mode": 0,
    "inputs": [],
    "outputs": [
     {
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      72,
-      86
+      123
      ]
     },
     {
@@ -2435,7 +2430,7 @@
    ],
    "flags": {},
    "order": 40,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "image",
@@ -2567,7 +2562,7 @@
    ],
    "flags": {},
    "order": 41,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "stitcher",
@@ -2615,7 +2610,7 @@
    ],
    "flags": {},
    "order": 42,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "pixels",
@@ -2656,7 +2651,7 @@
    ],
    "flags": {},
    "order": 43,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "samples",
@@ -2698,7 +2693,7 @@
    ],
    "flags": {},
    "order": 44,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "model",
@@ -2777,7 +2772,7 @@
    ],
    "flags": {},
    "order": 45,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "images",
@@ -2808,7 +2803,7 @@
    ],
    "flags": {},
    "order": 46,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "image_a",
@@ -2853,15 +2848,14 @@
    ],
    "flags": {},
    "order": 47,
-   "mode": 4,
+   "mode": 0,
    "inputs": [],
    "outputs": [
     {
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      88,
-      103
+      124
      ]
     },
     {
@@ -2893,7 +2887,7 @@
    ],
    "flags": {},
    "order": 48,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "image",
@@ -3025,7 +3019,7 @@
    ],
    "flags": {},
    "order": 49,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "localized_name": "stitcher",
@@ -3073,7 +3067,7 @@
    ],
    "flags": {},
    "order": 50,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "pixels",
@@ -3114,7 +3108,7 @@
    ],
    "flags": {},
    "order": 51,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "samples",
@@ -3156,7 +3150,7 @@
    ],
    "flags": {},
    "order": 52,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "model",
@@ -3235,7 +3229,7 @@
    ],
    "flags": {},
    "order": 53,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "images",
@@ -3266,7 +3260,7 @@
    ],
    "flags": {},
    "order": 54,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "image_a",
@@ -3311,7 +3305,7 @@
    ],
    "flags": {},
    "order": 55,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
      "name": "image",
@@ -3352,8 +3346,8 @@
    "id": 58,
    "type": "Note",
    "pos": [
-    30,
-    530
+    2820,
+    3900
    ],
    "size": [
     420,
@@ -3369,7 +3363,7 @@
     "Node name for S&R": "Note"
    },
    "widgets_values": [
-    "HOW TO USE\n1. Write the prompt in Prompt Studio. Set size/batch on Canvas.\n2. Toggle stages in the Control Center (only groups named STAGE...).\n3. Queue. The run PAUSES at 'CONFIRM base image': click the image you want, then Progress.\n   Not happy? Cancel and queue again (seed is randomize).\n4. Detailers (face > eyes > hands) reuse your base prompt + a short detail suffix.\n   Edit the suffix in each '... prompt = base prompt + this' node.\n5. SeedVR2 upscales the detailed result x2 (off by default - slow).\n\nINPAINT / OUTPAINT (STAGE 6/7)\n- Turn STAGE 1-5 OFF first (otherwise txt2img runs too).\n- Load an image. Inpaint: right-click the Load Image node > Open in MaskEditor, paint, save.\n- Outpaint: set pixels per side on 'extend canvas'. Same prompt is used.\n\nLORAS\n- LoRA A = pass 1 + prompt + detailers + inpaint.  LoRA B = pass 2 (refine) only.\n- Bypass a LoRA node (Ctrl+B) to run without it. Bold v1 at -2.0 = thinner lines.\n\nMODELS (auto-downloaded by setup_anima.sh)\nface_yolov9c / hand_yolov9c (bbox), Anzhc Eyes -seg-hd (segm), sam_vit_b."
+    "HOW TO USE\n1. Write the prompt in Prompt Studio. Set size/batch on Canvas.\n2. Set the toggles in the CONTROL CENTER (top left): true = runs, false = skipped.\n3. Run. With CONFIRM true a popup shows the base image: tap it + Send = continue.\n   Not happy? Cancel, then Run again (seed is randomize).\n4. Detailers (face > eyes > hands) reuse your base prompt + a short detail suffix.\n   Edit the suffix in each '... prompt = base prompt + this' node.\n5. SeedVR2 upscales the detailed result x2 (off by default - slow).\n\nINPAINT / OUTPAINT\n- Toggles: BASE false, INPAINT or OUTPAINT true.\n- Load an image. Inpaint: right-click the Load Image node > Open in MaskEditor, paint, save.\n- Outpaint: set pixels per side on 'extend canvas'. Same prompt is used.\n\nLORAS\n- LoRA A = pass 1 + prompt + detailers + inpaint.  LoRA B = pass 2 (refine) only.\n- Bypass a LoRA node (Ctrl+B) to run without it. Bold v1 at -2.0 = thinner lines.\n\nMODELS (auto-downloaded by setup_anima.sh)\nface_yolov9c / hand_yolov9c (bbox), Anzhc Eyes -seg-hd (segm), sam_vit_b."
    ],
    "title": "READ ME"
   },
@@ -3378,24 +3372,770 @@
    "type": "Note",
    "pos": [
     30,
-    70
+    940
    ],
    "size": [
     420,
-    420
+    350
    ],
    "flags": {},
    "order": 0,
    "mode": 0,
    "inputs": [],
    "outputs": [],
-   "title": "CONTROL CENTER - how to toggle stages",
+   "title": "CONTROL CENTER - read me",
    "properties": {},
    "widgets_values": [
-    "Turn a stage on/off: right-click the title bar of a 'STAGE ...' group and use its Bypass option (or select the group and press Ctrl+B). Bypassed = purple.\n\nDefaults: STAGE 1-4 on, STAGE 5 (SeedVR2), 6 (Inpaint), 7 (Outpaint) off.\nInpaint/outpaint-only run: turn STAGES 1-5 off.\n\n(The rgthree Fast Groups Bypasser was removed: it is a frontend-only node and this box's ComfyUI sent it to the server as a real node -> 'missing_node_type' error.)"
+    "Tap a toggle above: true = stage runs, false = skipped (its nodes don't run at all).\n\nCONFIRM: a popup shows the base image. Tap it + Send = continue. Cancel = discard; press Run again for a new one.\n\nInpaint / outpaint only: BASE false, INPAINT or OUTPAINT true.\n\nThe switch nodes in 'Toggle wiring' (bottom) do the work - don't edit them. Don't bypass groups by hand any more."
    ],
    "color": "#432",
    "bgcolor": "#653"
+  },
+  {
+   "id": 59,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    30,
+    70
+   ],
+   "size": [
+    420,
+    60
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "value",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      109
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "PrimitiveBoolean"
+   },
+   "widgets_values": [
+    true
+   ],
+   "title": "1 BASE image (off = only inpaint/outpaint)"
+  },
+  {
+   "id": 60,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    30,
+    175
+   ],
+   "size": [
+    420,
+    60
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "value",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      105
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "PrimitiveBoolean"
+   },
+   "widgets_values": [
+    true
+   ],
+   "title": "2 CONFIRM popup before detailing"
+  },
+  {
+   "id": 61,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    30,
+    280
+   ],
+   "size": [
+    420,
+    60
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "value",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      106
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "PrimitiveBoolean"
+   },
+   "widgets_values": [
+    true
+   ],
+   "title": "3 FACE detail"
+  },
+  {
+   "id": 62,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    30,
+    385
+   ],
+   "size": [
+    420,
+    60
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "value",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      107
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "PrimitiveBoolean"
+   },
+   "widgets_values": [
+    true
+   ],
+   "title": "4 EYES detail"
+  },
+  {
+   "id": 63,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    30,
+    490
+   ],
+   "size": [
+    420,
+    60
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "value",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      108
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "PrimitiveBoolean"
+   },
+   "widgets_values": [
+    true
+   ],
+   "title": "5 HANDS detail"
+  },
+  {
+   "id": 64,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    30,
+    595
+   ],
+   "size": [
+    420,
+    60
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "value",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      110
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "PrimitiveBoolean"
+   },
+   "widgets_values": [
+    false
+   ],
+   "title": "6 SEEDVR2 upscale x2"
+  },
+  {
+   "id": 65,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    30,
+    700
+   ],
+   "size": [
+    420,
+    60
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "value",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      111
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "PrimitiveBoolean"
+   },
+   "widgets_values": [
+    false
+   ],
+   "title": "7 INPAINT (load image + mask)"
+  },
+  {
+   "id": 66,
+   "type": "PrimitiveBoolean",
+   "pos": [
+    30,
+    805
+   ],
+   "size": [
+    420,
+    60
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "value",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "BOOLEAN",
+     "type": "BOOLEAN",
+     "links": [
+      112
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "PrimitiveBoolean"
+   },
+   "widgets_values": [
+    false
+   ],
+   "title": "8 OUTPAINT (extend canvas)"
+  },
+  {
+   "id": 67,
+   "type": "ImpactConditionalBranch",
+   "pos": [
+    30,
+    3960
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "cond",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "cond"
+     },
+     "link": 105
+    },
+    {
+     "name": "tt_value",
+     "type": "*",
+     "link": 113
+    },
+    {
+     "name": "ff_value",
+     "type": "*",
+     "link": 114
+    }
+   ],
+   "outputs": [
+    {
+     "name": "*",
+     "type": "*",
+     "links": [
+      115
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-pack",
+    "Node name for S&R": "ImpactConditionalBranch"
+   },
+   "widgets_values": [
+    true
+   ],
+   "title": "CONFIRM switch"
+  },
+  {
+   "id": 68,
+   "type": "ImpactControlBridge",
+   "pos": [
+    370,
+    3960
+   ],
+   "size": [
+    300,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "value",
+     "type": "*",
+     "link": 115
+    },
+    {
+     "name": "mode",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "mode"
+     },
+     "link": 109
+    }
+   ],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "*",
+     "links": [
+      13,
+      43,
+      117
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-pack",
+    "Node name for S&R": "ImpactControlBridge"
+   },
+   "widgets_values": [
+    true,
+    "Stop"
+   ],
+   "title": "BASE gate"
+  },
+  {
+   "id": 69,
+   "type": "ImpactConditionalBranch",
+   "pos": [
+    710,
+    3960
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "cond",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "cond"
+     },
+     "link": 106
+    },
+    {
+     "name": "tt_value",
+     "type": "*",
+     "link": 116
+    },
+    {
+     "name": "ff_value",
+     "type": "*",
+     "link": 117
+    }
+   ],
+   "outputs": [
+    {
+     "name": "*",
+     "type": "*",
+     "links": [
+      23,
+      119
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-pack",
+    "Node name for S&R": "ImpactConditionalBranch"
+   },
+   "widgets_values": [
+    true
+   ],
+   "title": "FACE switch"
+  },
+  {
+   "id": 70,
+   "type": "ImpactConditionalBranch",
+   "pos": [
+    1050,
+    3960
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "cond",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "cond"
+     },
+     "link": 107
+    },
+    {
+     "name": "tt_value",
+     "type": "*",
+     "link": 118
+    },
+    {
+     "name": "ff_value",
+     "type": "*",
+     "link": 119
+    }
+   ],
+   "outputs": [
+    {
+     "name": "*",
+     "type": "*",
+     "links": [
+      33,
+      121
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-pack",
+    "Node name for S&R": "ImpactConditionalBranch"
+   },
+   "widgets_values": [
+    true
+   ],
+   "title": "EYES switch"
+  },
+  {
+   "id": 71,
+   "type": "ImpactConditionalBranch",
+   "pos": [
+    1390,
+    3960
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "cond",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "cond"
+     },
+     "link": 108
+    },
+    {
+     "name": "tt_value",
+     "type": "*",
+     "link": 120
+    },
+    {
+     "name": "ff_value",
+     "type": "*",
+     "link": 121
+    }
+   ],
+   "outputs": [
+    {
+     "name": "*",
+     "type": "*",
+     "links": [
+      42,
+      44,
+      122
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-pack",
+    "Node name for S&R": "ImpactConditionalBranch"
+   },
+   "widgets_values": [
+    true
+   ],
+   "title": "HANDS switch"
+  },
+  {
+   "id": 72,
+   "type": "ImpactControlBridge",
+   "pos": [
+    1730,
+    3960
+   ],
+   "size": [
+    300,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "value",
+     "type": "*",
+     "link": 122
+    },
+    {
+     "name": "mode",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "mode"
+     },
+     "link": 110
+    }
+   ],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "*",
+     "links": [
+      45,
+      50,
+      70
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-pack",
+    "Node name for S&R": "ImpactControlBridge"
+   },
+   "widgets_values": [
+    true,
+    "Stop"
+   ],
+   "title": "SEEDVR2 gate"
+  },
+  {
+   "id": 73,
+   "type": "ImpactControlBridge",
+   "pos": [
+    2070,
+    3960
+   ],
+   "size": [
+    300,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "value",
+     "type": "*",
+     "link": 123
+    },
+    {
+     "name": "mode",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "mode"
+     },
+     "link": 111
+    }
+   ],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "*",
+     "links": [
+      72,
+      86
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-pack",
+    "Node name for S&R": "ImpactControlBridge"
+   },
+   "widgets_values": [
+    true,
+    "Stop"
+   ],
+   "title": "INPAINT gate"
+  },
+  {
+   "id": 74,
+   "type": "ImpactControlBridge",
+   "pos": [
+    2410,
+    3960
+   ],
+   "size": [
+    300,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "value",
+     "type": "*",
+     "link": 124
+    },
+    {
+     "name": "mode",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "mode"
+     },
+     "link": 112
+    }
+   ],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "*",
+     "links": [
+      88,
+      103
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-pack",
+    "Node name for S&R": "ImpactControlBridge"
+   },
+   "widgets_values": [
+    true,
+    "Stop"
+   ],
+   "title": "OUTPAINT gate"
   }
  ],
  "links": [
@@ -3497,11 +4237,11 @@
   ],
   [
    13,
-   10,
+   68,
    0,
    13,
    0,
-   "IMAGE"
+   "*"
   ],
   [
    14,
@@ -3577,11 +4317,11 @@
   ],
   [
    23,
-   13,
+   69,
    0,
    16,
    0,
-   "IMAGE"
+   "*"
   ],
   [
    24,
@@ -3657,11 +4397,11 @@
   ],
   [
    33,
-   16,
+   70,
    0,
    19,
    0,
-   "IMAGE"
+   "*"
   ],
   [
    34,
@@ -3729,35 +4469,35 @@
   ],
   [
    42,
-   19,
+   71,
    0,
    20,
    0,
-   "IMAGE"
+   "*"
   ],
   [
    43,
-   10,
+   68,
    0,
    21,
    0,
-   "IMAGE"
+   "*"
   ],
   [
    44,
-   19,
+   71,
    0,
    21,
    1,
-   "IMAGE"
+   "*"
   ],
   [
    45,
-   19,
+   72,
    0,
    22,
    0,
-   "IMAGE"
+   "*"
   ],
   [
    46,
@@ -3793,11 +4533,11 @@
   ],
   [
    50,
-   19,
+   72,
    0,
    25,
    0,
-   "IMAGE"
+   "*"
   ],
   [
    51,
@@ -3953,11 +4693,11 @@
   ],
   [
    70,
-   19,
+   72,
    0,
    39,
    0,
-   "IMAGE"
+   "*"
   ],
   [
    71,
@@ -3969,11 +4709,11 @@
   ],
   [
    72,
-   40,
+   73,
    0,
    41,
    0,
-   "IMAGE"
+   "*"
   ],
   [
    73,
@@ -4081,11 +4821,11 @@
   ],
   [
    86,
-   40,
+   73,
    0,
    47,
    0,
-   "IMAGE"
+   "*"
   ],
   [
    87,
@@ -4097,11 +4837,11 @@
   ],
   [
    88,
-   48,
+   74,
    0,
    56,
    0,
-   "IMAGE"
+   "*"
   ],
   [
    89,
@@ -4217,11 +4957,11 @@
   ],
   [
    103,
-   48,
+   74,
    0,
    55,
    0,
-   "IMAGE"
+   "*"
   ],
   [
    104,
@@ -4230,12 +4970,172 @@
    55,
    1,
    "IMAGE"
+  ],
+  [
+   105,
+   60,
+   0,
+   67,
+   0,
+   "BOOLEAN"
+  ],
+  [
+   106,
+   61,
+   0,
+   69,
+   0,
+   "BOOLEAN"
+  ],
+  [
+   107,
+   62,
+   0,
+   70,
+   0,
+   "BOOLEAN"
+  ],
+  [
+   108,
+   63,
+   0,
+   71,
+   0,
+   "BOOLEAN"
+  ],
+  [
+   109,
+   59,
+   0,
+   68,
+   1,
+   "BOOLEAN"
+  ],
+  [
+   110,
+   64,
+   0,
+   72,
+   1,
+   "BOOLEAN"
+  ],
+  [
+   111,
+   65,
+   0,
+   73,
+   1,
+   "BOOLEAN"
+  ],
+  [
+   112,
+   66,
+   0,
+   74,
+   1,
+   "BOOLEAN"
+  ],
+  [
+   113,
+   10,
+   0,
+   67,
+   1,
+   "IMAGE"
+  ],
+  [
+   114,
+   9,
+   2,
+   67,
+   2,
+   "IMAGE"
+  ],
+  [
+   115,
+   67,
+   0,
+   68,
+   0,
+   "*"
+  ],
+  [
+   116,
+   13,
+   0,
+   69,
+   1,
+   "IMAGE"
+  ],
+  [
+   117,
+   68,
+   0,
+   69,
+   2,
+   "*"
+  ],
+  [
+   118,
+   16,
+   0,
+   70,
+   1,
+   "IMAGE"
+  ],
+  [
+   119,
+   69,
+   0,
+   70,
+   2,
+   "*"
+  ],
+  [
+   120,
+   19,
+   0,
+   71,
+   1,
+   "IMAGE"
+  ],
+  [
+   121,
+   70,
+   0,
+   71,
+   2,
+   "*"
+  ],
+  [
+   122,
+   71,
+   0,
+   72,
+   0,
+   "*"
+  ],
+  [
+   123,
+   40,
+   0,
+   73,
+   0,
+   "IMAGE"
+  ],
+  [
+   124,
+   48,
+   0,
+   74,
+   0,
+   "IMAGE"
   ]
  ],
  "groups": [
   {
    "id": 1,
-   "title": "Control center",
+   "title": "CONTROL CENTER - toggles",
    "bounding": [
     0,
     0,
@@ -4274,7 +5174,7 @@
   },
   {
    "id": 4,
-   "title": "STAGE 1 - Base image + confirm",
+   "title": "Stage 1 - Base image + confirm",
    "bounding": [
     0,
     1460,
@@ -4287,7 +5187,7 @@
   },
   {
    "id": 5,
-   "title": "STAGE 2 - Face detail",
+   "title": "Stage 2 - Face detail",
    "bounding": [
     1170,
     1460,
@@ -4300,7 +5200,7 @@
   },
   {
    "id": 6,
-   "title": "STAGE 3 - Eyes detail",
+   "title": "Stage 3 - Eyes detail",
    "bounding": [
     2240,
     1460,
@@ -4313,7 +5213,7 @@
   },
   {
    "id": 7,
-   "title": "STAGE 4 - Hands detail",
+   "title": "Stage 4 - Hands detail",
    "bounding": [
     3310,
     1460,
@@ -4339,7 +5239,7 @@
   },
   {
    "id": 9,
-   "title": "STAGE 5 - SeedVR2 upscale x2",
+   "title": "Stage 5 - SeedVR2 upscale x2",
    "bounding": [
     0,
     2880,
@@ -4352,7 +5252,7 @@
   },
   {
    "id": 10,
-   "title": "STAGE 6 - Inpaint (load image + mask)",
+   "title": "Stage 6 - Inpaint (load image + mask)",
    "bounding": [
     2630,
     2880,
@@ -4365,7 +5265,7 @@
   },
   {
    "id": 11,
-   "title": "STAGE 7 - Outpaint (extend canvas)",
+   "title": "Stage 7 - Outpaint (extend canvas)",
    "bounding": [
     5200,
     2880,
@@ -4373,6 +5273,19 @@
     930
    ],
    "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 12,
+   "title": "Toggle wiring (driven by the Control Center - don't edit)",
+   "bounding": [
+    0,
+    3880,
+    2760,
+    260
+   ],
+   "color": "#444",
    "font_size": 24,
    "flags": {}
   }

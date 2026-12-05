@@ -181,11 +181,15 @@ by the session proxy, but the commit is in `main`'s history).
 ### workflow_english_hades.json (new, 2026-12-05 — NOT yet queue-tested)
 HaDeS-Anima-Suite core + the parts the user actually uses. No A-panel, no LoraManager, no
 interrogator/gallery, no ComfySwitch subgraphs. 58 nodes, 11 groups:
-- **Control center**: a Note (node 57) explaining how to bypass `STAGE …` groups from each group's
-  right-click menu. It was a `Fast Groups Bypasser (rgthree)` until 2026-12-05: that node is
-  **frontend-only** (no Python class) and on the box it was sent to the server →
-  `missing_node_type … has no class_type` (Runbook #14). Don't put rgthree frontend-only nodes
-  (Fast Groups/Bypasser/Muter, Label, Bookmark, Reroute (rgthree)…) in shipped workflows.
+- **Control center = backend toggles (2026-12-05)** — works with no custom JS. 8 core `PrimitiveBoolean`
+  nodes (BASE, CONFIRM, FACE, EYES, HANDS on; SEEDVR2, INPAINT, OUTPAINT off) drive logic nodes in the
+  group *Toggle wiring*: **`ImpactConditionalBranch`** (lazy tt/ff → a skipped detailer never runs;
+  CONFIRM chooses Image Filter vs raw base, FACE/EYES/HANDS choose detailer output vs pass-through)
+  and **`ImpactControlBridge` behavior Stop** (BASE after the gate; SEEDVR2/INPAINT/OUTPAINT at each
+  branch's start): off → `ExecutionBlocker`, downstream save/comparers are silently skipped. All nodes
+  mode 0; groups are just labels ("Stage …"). Verified by reading Impact `logics.py` at the pin; not
+  queue-tested. The first try (`Fast Groups Bypasser (rgthree)`) is **frontend-only** and was sent to
+  the server → `missing_node_type` (Runbook #14) — don't use rgthree frontend-only nodes here.
 - **Loaders (always on)**: `HaDeSAnimaModelLoader` (flow_shift 3.0), `HaDeSAnimaCLIPLoader`,
   `HaDeSAnimaVAELoader`, **LoRA A** and **LoRA B** (`HaDeSAnimaUniversalLoraLoader`, both
   `Anima Bold v1.safetensors` @ **-2.0**, strength_clip 0.0 = same as the old MODEL-only
@@ -218,9 +222,7 @@ interrogator/gallery, no ComfySwitch subgraphs. 58 nodes, 11 groups:
   `HaDeSAnimaKSampler` (denoise 0.6 / 1.0) → `InpaintStitchImproved` → save + comparer.
   The HaDeS sampler **honors `noise_mask`** (reads it and passes it to `comfy.sample.sample`;
   re-interpolates it when upscaling) — verified in `anima_ksampler_nodes.py`.
-- Bypass semantics: a bypassed FaceDetailer passes its `image` through, so turning detailer
-  stages off is safe. **Turning STAGE 1 off while detailers are on gives them no image** — for
-  inpaint/outpaint-only runs, switch STAGES 1–5 off.
+- Inpaint/outpaint-only run: BASE false (blocks base + everything after it), INPAINT/OUTPAINT true.
 - Built by a script that copies proven serialized nodes and validates: 104 links type-checked,
   no unconnected required sockets, no node/group overlaps. Widget orders were taken from each
   pack's `INPUT_TYPES` at the pinned commit (seed widgets get a `control_after_generate` value).
