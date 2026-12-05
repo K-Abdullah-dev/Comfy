@@ -127,8 +127,26 @@ by the session proxy, but the commit is in `main`'s history).
   Old Aaalice selectors/BooruGallery/previews and the `[Image]GalleryImage` channel were
   removed; orphaned string channels fed by one empty-string node (1583).
 - Only LoraManager node left: benign **Metadata Overwrite** (1350) in Face Refine.
-- The default prompt still contains `<lora:Anima Bold v1:-2.00>` — with LoraManager gone that
-  is **plain text**, not a LoRA.
+- **Prompt is spread over the selectors (2026-12-05).** Node 168 holds base tags (count, body,
+  hair, face, quality); artists / clothing+accessories / background+lighting / framing+pose sit
+  in each selector's **`extra_text`** (Artist 1586 writes the `@` itself there). The picker field
+  `<section>_tags` is left empty on purpose: the picker restores its selection from that text and
+  can drop non-catalog tags, `extra_text` is never rewritten. Chain output = 168, then Artist,
+  Character, Clothing, Background, Pose (each appends; no dedupe). `x_hair_ornamen` typo fixed.
+  Known contradictions kept as the user wrote them: `white_background` vs `photorealistic
+  background…`, `full body` vs `cowboy_shot`, `feet focus` with `cowboy_shot`.
+- `<lora:Anima Bold v1:-2.00>` was plain text since LoraManager left (it did nothing). It's now a
+  real entry in **both** Anima Multi LoRA Loaders (1584 pass 1, 1585 pass 2):
+  `[{"name":"Anima Bold v1.safetensors","strength_model":-2.0,"enabled":true}]` (MODEL-only).
+- **Pass-2-only prompt.** Group *Pass 2 extra prompt (Dual Sampler Hi-Res Fix only)* (outside every
+  other group on purpose — a muted group would mute its Set nodes and pass 2 would get None) has
+  two text boxes → `Set_[Prompt]Pass2ExtraPositive/Negative`. Inside the pass-2 Pipeline Get
+  subgraph (`c0e10b06`, used only by node 1026) the encoders' text = StringConcatenate(FinalPositive
+  or FinalNegative, extra). Default extras = the user's soft-shading / film-grain skin look and
+  `shiny skin, oily skin, sweat, glossy, specular highlights`. To make them bite: **pass-2 CFG
+  1 → 3.5** and pass-2 **Zero-out Negative Cond off** (instance 1026 `switch` False; it was on,
+  which replaced pass 2's negative with zeros). Baseline preset 0 synced; pass 1 unchanged (CFG 1,
+  zero-out on).
 - Runbook #9 bug (StringConcatenate None) is fixed in all 7 sampler/refine passes (`548eea4`).
 - **Dual Sampler Hi-Res Fix (node 701; renamed 2026-12-05 from `BaseImage Gen (DualSampler)`; group `[🎨Txt2Img]Dual Sampler Hi-Res Fix (pick one)`, A-panel page `🎨Dual Sampler Hi-Res Fix`)** — instance widgets: `value` = **Total Steps** (inner
   PrimitiveInt 801), `value_1` = **Sampler Switch Step** (802). Inner KSamplerAdvanced 1245

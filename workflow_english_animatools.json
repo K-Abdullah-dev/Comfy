@@ -1,8 +1,8 @@
 {
  "id": "animatools-42e812b9",
  "revision": 0,
- "last_node_id": 1590,
- "last_link_id": 2712,
+ "last_node_id": 1598,
+ "last_link_id": 2718,
  "nodes": [
   {
    "id": 167,
@@ -1791,7 +1791,7 @@
     "seeds_3",
     "sgm_uniform",
     false,
-    1,
+    3.5,
     "er_sde",
     "beta57",
     true,
@@ -2968,7 +2968,7 @@
     "aaaliceControlHostId": "host_49d7435c-e923-40f9-8b4b-823c60168c7a"
    },
    "widgets_values": [
-    true,
+    false,
     true
    ],
    "widgets_values_named": {
@@ -6460,7 +6460,7 @@
     "aaaliceControlHostId": "host_0d4f25d4-2998-4911-a336-902ba1b97567"
    },
    "widgets_values": [
-    "original, 1girl, feet focus, (curvy:2),  bow, capelet, closed_mouth, cowboy_shot, crossed_bangs, dress, frilled_capelet, frilled_hairband, frills, hair_between_eyes, hair_bow, hair_ornament, hairband, long_hair, multiple_hair_bows, signature, solo, white_background, white_bow, white_capelet, white_dress, white_hair, white_hairband, x_hair_ornamen, @Cyicheng, @Haneru, @haiku89, photorealistic background ultra detailed, depth of field, full body, perfect feet, cinematic lighting,  <lora:Anima Bold v1:-2.00>,"
+    "original, 1girl, solo, (curvy:2), white_hair, long_hair, crossed_bangs, hair_between_eyes, closed_mouth, perfect feet, signature, "
    ],
    "widgets_values_named": {
     "value": "original, 1girl, feet focus, (curvy:2),  bow, capelet, closed_mouth, cowboy_shot, crossed_bangs, dress, frilled_capelet, frilled_hairband, frills, hair_between_eyes, hair_bow, hair_ornament, hairband, long_hair, multiple_hair_bows, signature, solo, white_background, white_bow, white_capelet, white_dress, white_hair, white_hairband, x_hair_ornamen, @Cyicheng, @Haneru, @haiku89, photorealistic background ultra detailed, depth of field, full body, perfect feet, cinematic lighting,  <lora:Anima Bold v1:-2.00>,"
@@ -7069,7 +7069,7 @@
     "cnr_id": "comfyui-anima-tools"
    },
    "widgets_values": [
-    "[]"
+    "[{\"name\": \"Anima Bold v1.safetensors\", \"strength_model\": -2.0, \"enabled\": true}]"
    ],
    "title": "Anima Multi LoRA Loader (Pass 1 / Stack_1)"
   },
@@ -7107,7 +7107,7 @@
     "cnr_id": "comfyui-anima-tools"
    },
    "widgets_values": [
-    "[]"
+    "[{\"name\": \"Anima Bold v1.safetensors\", \"strength_model\": -2.0, \"enabled\": true}]"
    ],
    "title": "Anima Multi LoRA Loader (Pass 2 / Stack_2)"
   },
@@ -7146,7 +7146,7 @@
    },
    "widgets_values": [
     "",
-    ""
+    "@Cyicheng, @Haneru, @haiku89"
    ],
    "title": "Anima Artist Selector"
   },
@@ -7224,7 +7224,7 @@
    },
    "widgets_values": [
     "",
-    ""
+    "dress, white_dress, capelet, white_capelet, frilled_capelet, frills, bow, white_bow, hairband, white_hairband, frilled_hairband, hair_bow, multiple_hair_bows, hair_ornament, x_hair_ornament"
    ],
    "title": "Anima Clothing Selector"
   },
@@ -7263,7 +7263,7 @@
    },
    "widgets_values": [
     "",
-    ""
+    "white_background, photorealistic background ultra detailed, depth of field, cinematic lighting"
    ],
    "title": "Anima Background Selector"
   },
@@ -7302,9 +7302,171 @@
    },
    "widgets_values": [
     "",
-    ""
+    "full body, cowboy_shot, feet focus"
    ],
    "title": "Anima Pose Selector"
+  },
+  {
+   "id": 1591,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    -5940,
+    -2920
+   ],
+   "size": [
+    740,
+    170
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      2713
+     ]
+    }
+   ],
+   "title": "Pass 2 extra prompt (Hi-Res Fix only) - skin / texture",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "soft shading, gradient, film grain, noise, pale skin, smooth skin, diffused studio lighting, gentle form shading like a sculpted 3d render. A fine monochrome film grain covers the entire image, giving a slightly desaturated, dusty print feel."
+   ],
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 1592,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    -5940,
+    -2690
+   ],
+   "size": [
+    740,
+    170
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      2714
+     ]
+    }
+   ],
+   "title": "Pass 2 extra negative (Hi-Res Fix only)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "shiny skin, oily skin, sweat, glossy, specular highlights"
+   ],
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 1593,
+   "type": "SetNode",
+   "pos": [
+    -5170,
+    -2920
+   ],
+   "size": [
+    230,
+    40
+   ],
+   "flags": {
+    "collapsed": true,
+    "pinned": true
+   },
+   "order": 93,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "link": 2713
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "title": "Set_[Prompt]Pass2ExtraPositive",
+   "properties": {
+    "Node name for S&R": "SetNode",
+    "aux_id": "kijai/ComfyUI-KJNodes",
+    "previousName": "[Prompt]Pass2ExtraPositive"
+   },
+   "widgets_values": [
+    "[Prompt]Pass2ExtraPositive"
+   ],
+   "widgets_values_named": {
+    "Constant": "[Prompt]LoraTrigger_1"
+   },
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 1594,
+   "type": "SetNode",
+   "pos": [
+    -5170,
+    -2690
+   ],
+   "size": [
+    230,
+    40
+   ],
+   "flags": {
+    "collapsed": true,
+    "pinned": true
+   },
+   "order": 93,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "link": 2714
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "title": "Set_[Prompt]Pass2ExtraNegative",
+   "properties": {
+    "Node name for S&R": "SetNode",
+    "aux_id": "kijai/ComfyUI-KJNodes",
+    "previousName": "[Prompt]Pass2ExtraNegative"
+   },
+   "widgets_values": [
+    "[Prompt]Pass2ExtraNegative"
+   ],
+   "widgets_values_named": {
+    "Constant": "[Prompt]LoraTrigger_1"
+   },
+   "color": "#232",
+   "bgcolor": "#353"
   }
  ],
  "links": [
@@ -8019,6 +8181,22 @@
    276,
    8,
    "STRING"
+  ],
+  [
+   2713,
+   1591,
+   0,
+   1593,
+   0,
+   "STRING"
+  ],
+  [
+   2714,
+   1592,
+   0,
+   1594,
+   0,
+   "STRING"
   ]
  ],
  "groups": [
@@ -8329,6 +8507,19 @@
    "flags": {
     "pinned": true
    }
+  },
+  {
+   "id": 41,
+   "title": "Pass 2 extra prompt (Dual Sampler Hi-Res Fix only)",
+   "bounding": [
+    -5960,
+    -3000,
+    1070,
+    500
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
   }
  ],
  "definitions": {
@@ -23520,8 +23711,8 @@
     "version": 1,
     "state": {
      "lastGroupId": 44,
-     "lastNodeId": 1582,
-     "lastLinkId": 2691,
+     "lastNodeId": 1598,
+     "lastLinkId": 2718,
      "lastRerouteId": 0
     },
     "revision": 0,
@@ -23995,7 +24186,7 @@
         "name": "STRING",
         "type": "STRING",
         "links": [
-         2570
+         2717
         ]
        }
       ],
@@ -24362,7 +24553,7 @@
         "type": "STRING",
         "links": [
          1565,
-         1566
+         2715
         ]
        }
       ],
@@ -24589,6 +24780,216 @@
       },
       "color": "#232",
       "bgcolor": "#353"
+     },
+     {
+      "id": 1595,
+      "type": "GetNode",
+      "pos": [
+       -4900,
+       -630
+      ],
+      "size": [
+       240,
+       40
+      ],
+      "flags": {
+       "collapsed": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+       {
+        "name": "STRING",
+        "type": "STRING",
+        "links": [
+         2716
+        ]
+       }
+      ],
+      "title": "Get_[Prompt]Pass2ExtraPositive",
+      "properties": {
+       "Node name for S&R": "GetNode",
+       "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+       "[Prompt]Pass2ExtraPositive"
+      ],
+      "widgets_values_named": {
+       "Constant": "[Prompt]Pass2ExtraPositive"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+     },
+     {
+      "id": 1596,
+      "type": "StringConcatenate",
+      "pos": [
+       -4640,
+       -630
+      ],
+      "size": [
+       250,
+       210
+      ],
+      "flags": {
+       "collapsed": false
+      },
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "string_a",
+        "name": "string_a",
+        "type": "STRING",
+        "widget": {
+         "name": "string_a"
+        },
+        "link": 2715
+       },
+       {
+        "localized_name": "string_b",
+        "name": "string_b",
+        "type": "STRING",
+        "widget": {
+         "name": "string_b"
+        },
+        "link": 2716
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "STRING",
+        "name": "STRING",
+        "type": "STRING",
+        "links": [
+         1566
+        ]
+       }
+      ],
+      "properties": {
+       "cnr_id": "comfy-core",
+       "ver": "0.30.2",
+       "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+       "",
+       "",
+       ", "
+      ],
+      "widgets_values_named": {
+       "string_a": "",
+       "string_b": "",
+       "delimiter": ", "
+      },
+      "color": "#232",
+      "bgcolor": "#353",
+      "title": "Join base + pass-2 extra"
+     },
+     {
+      "id": 1597,
+      "type": "GetNode",
+      "pos": [
+       -4900,
+       -100
+      ],
+      "size": [
+       240,
+       40
+      ],
+      "flags": {
+       "collapsed": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+       {
+        "name": "STRING",
+        "type": "STRING",
+        "links": [
+         2718
+        ]
+       }
+      ],
+      "title": "Get_[Prompt]Pass2ExtraNegative",
+      "properties": {
+       "Node name for S&R": "GetNode",
+       "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+       "[Prompt]Pass2ExtraNegative"
+      ],
+      "widgets_values_named": {
+       "Constant": "[Prompt]Pass2ExtraNegative"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+     },
+     {
+      "id": 1598,
+      "type": "StringConcatenate",
+      "pos": [
+       -4640,
+       -100
+      ],
+      "size": [
+       250,
+       210
+      ],
+      "flags": {
+       "collapsed": false
+      },
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "string_a",
+        "name": "string_a",
+        "type": "STRING",
+        "widget": {
+         "name": "string_a"
+        },
+        "link": 2717
+       },
+       {
+        "localized_name": "string_b",
+        "name": "string_b",
+        "type": "STRING",
+        "widget": {
+         "name": "string_b"
+        },
+        "link": 2718
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "STRING",
+        "name": "STRING",
+        "type": "STRING",
+        "links": [
+         2570
+        ]
+       }
+      ],
+      "properties": {
+       "cnr_id": "comfy-core",
+       "ver": "0.30.2",
+       "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+       "",
+       "",
+       ", "
+      ],
+      "widgets_values_named": {
+       "string_a": "",
+       "string_b": "",
+       "delimiter": ", "
+      },
+      "color": "#232",
+      "bgcolor": "#353",
+      "title": "Join base + pass-2 extra"
      }
     ],
     "groups": [],
@@ -24619,7 +25020,7 @@
      },
      {
       "id": 2570,
-      "origin_id": 1019,
+      "origin_id": 1598,
       "origin_slot": 0,
       "target_id": 1020,
       "target_slot": 1,
@@ -24779,7 +25180,7 @@
      },
      {
       "id": 1566,
-      "origin_id": 1084,
+      "origin_id": 1596,
       "origin_slot": 0,
       "target_id": 1011,
       "target_slot": 1,
@@ -24800,6 +25201,38 @@
       "target_id": -20,
       "target_slot": 4,
       "type": "CLIP"
+     },
+     {
+      "id": 2715,
+      "origin_id": 1084,
+      "origin_slot": 0,
+      "target_id": 1596,
+      "target_slot": 0,
+      "type": "STRING"
+     },
+     {
+      "id": 2716,
+      "origin_id": 1595,
+      "origin_slot": 0,
+      "target_id": 1596,
+      "target_slot": 1,
+      "type": "STRING"
+     },
+     {
+      "id": 2717,
+      "origin_id": 1019,
+      "origin_slot": 0,
+      "target_id": 1598,
+      "target_slot": 0,
+      "type": "STRING"
+     },
+     {
+      "id": 2718,
+      "origin_id": 1597,
+      "origin_slot": 0,
+      "target_id": 1598,
+      "target_slot": 1,
+      "type": "STRING"
      }
     ],
     "extra": {}
@@ -48850,7 +49283,7 @@
       },
       "[\"subgraph-widget\",\"host_49d7435c-e923-40f9-8b4b-823c60168c7a\",\"promoted:[\\\"1018\\\",\\\"switch\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "boolean",
-       "payload": true
+       "payload": false
       },
       "[\"subgraph-widget\",\"host_4ae9f10c-754c-4d6b-8edf-52c00df63fc7\",\"promoted:[\\\"1034\\\",\\\"switch\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "boolean",
@@ -49059,7 +49492,7 @@
       },
       "[\"subgraph-widget\",\"host_c959b807-ee66-41bc-a041-74a85547cc20\",\"promoted:[\\\"1246\\\",\\\"cfg\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "number",
-       "payload": 1
+       "payload": 3.5
       },
       "[\"subgraph-widget\",\"host_49d7435c-e923-40f9-8b4b-823c60168c7a\",\"promoted:[\\\"1023\\\",\\\"value\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "boolean",
