@@ -188,6 +188,7 @@ install_nodes () {
   clone https://github.com/rgthree/rgthree-comfy               # Any Switch, Image Comparer
   clone https://github.com/nregret/Comfyui-Anima-Tools.git     0aeab65241893d9783946892c8b215f09f96ab27  # Anima-Tools (PINNED v3.4.2): artist/char/clothing/bg/pose pickers + Danbooru + own Multi LoRA Loader — used by the animatools workflow variant
   clone https://github.com/yolain/ComfyUI-Easy-Use             f141539dfea4e69ac742967d5380cf97d60c007d  # Easy-Use (PINNED 2026-11-20): drives workflow_english_xyplot.json — easy diffusionModelLoader (Anima/Qwen) + XYPlotAdvanced + fullkSampler for A1111-style parameter grids; also easy imageChooser (the hades workflow's "confirm base image" pause gate)
+  clone https://github.com/chrisgoringe/cg-image-filter      51d00ab95624c1fcfe772be5920bdd41942c6732  # cg-image-filter 1.9.3 (PINNED 2026-11-03): 'Image Filter' = the hades workflow's confirm gate (DOM popup with Send/Cancel; Easy-Use imageChooser drew nothing on the box)
   clone https://github.com/Devildonia/HaDeS-Anima-Suite        3c0a60363fab44828270128f6180e9066342c904  # HaDeS Anima Suite v0.4.7 (PINNED 2026-11-03): Anima-native loaders, LoRA loader, Prompt Studio, single/dual-pass samplers — the core of workflow_english_hades.json
   # beta57 scheduler (beta, alpha=0.5 beta=0.7) for every KSampler dropdown — the animatools
   # DualSampler's pass 2 uses it. Repo-owned shim (same 3 lines RES4LYF uses), not all of RES4LYF.

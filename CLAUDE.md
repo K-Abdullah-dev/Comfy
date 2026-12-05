@@ -103,6 +103,7 @@ drifted (LoraManager made `loras`/`text` required; Aaalice ResolutionPreset made
 | ComfyUI-Easy-Use | **`f141539`** (2026-11-20) | XY plot (`easy diffusionModelLoader` = the Anima/Qwen loader, `easy XYPlotAdvanced`, `easy fullkSampler`) **and** `easy imageChooser` (hades confirm gate). |
 | ComfyUI-Impact-Pack | **`e41e6cd7`** (v9.5, 2026-12-05) | FaceDetailer + SAMLoader for hades detailers. Repo has *no release tags* and many commits per day → pin a SHA. Needs ComfyUI ≥ 0.3.63. |
 | ComfyUI-Impact-Subpack | **tag `1.3.6`** | `UltralyticsDetectorProvider` lives HERE, not in Impact Pack. Requires `ultralytics>=8.3.162`. |
+| cg-image-filter | **`51d00ab9`** (1.9.3, 2026-11-03) | `Image Filter` = hades confirm gate. Shows a **DOM popup** (Send / Cancel buttons), not canvas drawing. No pip deps. Cancel / no pick → `InterruptProcessingException` (run stops). |
 | HaDeS-Anima-Suite | **`3c0a6036`** (v0.4.7, 2026-11-03) | Core of the hades workflow. Pre-1.0 → interfaces may still move; keep pinned. |
 | `nodes/comfy_beta57` (repo-owned) | fetched from this repo's `main` | Registers scheduler **`beta57`** (= core `beta_scheduler` α0.5 β0.7) in ComfyUI's global list so KSampler/KSamplerAdvanced dropdowns have it. Same 3 lines RES4LYF uses (`__init__.py` L28-30; RES4LYF not installed — big pack, extra deps). HaDeS's `anima_beta57` is the same curve but exists only inside HaDeS samplers. Never run here (no torch) — verified by reading. |
 
@@ -194,8 +195,12 @@ interrogator/gallery, no ComfySwitch subgraphs. 58 nodes, 11 groups:
   `character_tag` / `artist_tag` / positive — and the original negative) fed by LoRA A's CLIP; `EmptySD3LatentImage` 896×1152 (16-ch).
 - **STAGE 1 Base + confirm**: `HaDeSAnimaDualPassKSampler` (LoRA A → `model`, LoRA B →
   `model_pass2`; HiRes-Standard values: 30 steps er_sde/normal cfg **4.6** → ×1.5 VP-bicubic →
-  16 steps er_sde/anima_beta57 cfg **4.6** denoise 0.42 shift 3.6) → **`easy imageChooser`**
-  ("Always Pause"): the run stops, user clicks the image and presses Progress.
+  16 steps er_sde/anima_beta57 cfg **4.6** denoise 0.42 shift 3.6) → **`Image Filter`** (cg-image-filter,
+  node 10; timeout 3600 s, on timeout `send none`): a popup shows the base image — tap it + **Send** =
+  continue to the detailers; **Cancel** = discard (run stops), press Run again → new seed (seed is
+  `randomize`). Replaced `easy imageChooser` on 2026-12-05: on the box it drew neither the image nor
+  its buttons (Nodes 2.0 was OFF — not the cause; Easy-Use's chooser JS draws onto the canvas and
+  its node setup evidently never ran; root cause not determined).
 - **STAGE 2/3/4 Face / Eyes / Hands**: Impact `FaceDetailer` ×3 in a chain. Detectors:
   `bbox/face_yolov9c.pt`, `segm/Anzhc Eyes -seg-hd.pt` (segm → bbox+segm), `bbox/hand_yolov9c.pt`;
   SAM on face+hands. **Base-prompt recognition**: each detailer's `wildcard` input =
@@ -267,7 +272,7 @@ only plot through their own sampler, so this is a separate workflow by design.
 ## Pause / confirm gates ("chooser" nodes)
 
 A chooser node **halts the run at a preview** until you pick/approve images. Options:
-`easy imageChooser` (Easy-Use — used here, no extra pack), `cg-image-picker` (**deprecated**),
+`Image Filter` (cg-image-filter — used here, DOM popup), `easy imageChooser` (Easy-Use — failed on the box: blank node, no buttons), `cg-image-picker` (**deprecated**),
 its successor `cg-image-filter` (chrisgoringe), `image-chooser-classic`. You can't change
 other widgets while paused. Alternative without a pause: toggle-gating (run base only,
 then enable the next stage and re-queue) — that's how AnimaV10 gated.
@@ -346,6 +351,9 @@ Lower CFG also softens edges.
     `ForbiddenVisionFaceProcessorIntegrated` (already installed, known to work on Anima).
 14. **`invalid prompt: missing_node_type … Node '<title>' has no class_type`** → a frontend-only
     node (e.g. rgthree Fast Groups Bypasser) got sent to the server. Delete that node and re-queue.
+15. **Confirm gate shows nothing / run stuck at the gate** → press ✕ to cancel; bypass the gate node to
+    run straight through. The shipped gate is cg-image-filter's popup; if no popup appears, check the
+    pack loaded (`grep -i image.filter comfyui_18188.log`).
 
 ## Open items
 

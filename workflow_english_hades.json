@@ -541,14 +541,14 @@
   },
   {
    "id": 10,
-   "type": "easy imageChooser",
+   "type": "Image Filter",
    "pos": [
     530,
     1530
    ],
    "size": [
-    520,
-    640
+    420,
+    330
    ],
    "flags": {},
    "order": 9,
@@ -557,30 +557,80 @@
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 11,
+     "link": 11
+    },
+    {
+     "name": "latents",
+     "type": "LATENT",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "masks",
+     "type": "MASK",
+     "link": null,
      "shape": 7
     }
    ],
    "outputs": [
     {
-     "name": "image",
+     "name": "images",
      "type": "IMAGE",
      "links": [
       13,
       43
      ]
+    },
+    {
+     "name": "latents",
+     "type": "LATENT",
+     "links": null
+    },
+    {
+     "name": "masks",
+     "type": "MASK",
+     "links": null
+    },
+    {
+     "name": "extra1",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "name": "extra2",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "name": "extra3",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "name": "indexes",
+     "type": "STRING",
+     "links": null
     }
    ],
    "properties": {
-    "cnr_id": "comfyui-easy-use",
-    "ver": "f141539dfea4e69ac742967d5380cf97d60c007d",
-    "Node name for S&R": "easy imageChooser"
+    "cnr_id": "cg-image-filter",
+    "ver": "51d00ab",
+    "Node name for S&R": "Image Filter"
    },
    "widgets_values": [
-    "Always Pause",
-    1.0
+    3600,
+    "send none",
+    "Tap the image, then Send to continue. Cancel = discard, then press Run for a new one.",
+    "",
+    "",
+    "",
+    0,
+    "",
+    1,
+    "ding.mp3",
+    ""
    ],
-   "title": "CONFIRM base image (click it, then Progress)"
+   "title": "CONFIRM base image - tap it + Send = continue, Cancel = discard"
   },
   {
    "id": 11,
