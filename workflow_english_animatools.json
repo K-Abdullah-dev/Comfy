@@ -613,7 +613,7 @@
     "aaaliceControlHostId": "host_30d51118-29cc-49b1-b1e7-7cb8082488ea"
    },
    "widgets_values": [
-    "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia, wet skin, shiny skin, cartoon, sketch, white background, bad anatomy, out of focus, "
+    "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia, wet skin, shiny skin, cartoon, sketch, white background, bad anatomy, out of focus, plastic skin, waxy skin, glossy skin, oily skin, specular highlights, airbrushed, "
    ],
    "widgets_values_named": {
     "value": "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia, wet skin, shiny skin, cartoon, sketch, white background, bad anatomy, out of focus, "
@@ -6460,7 +6460,7 @@
     "aaaliceControlHostId": "host_0d4f25d4-2998-4911-a336-902ba1b97567"
    },
    "widgets_values": [
-    "best quality, score_7, score_9, sensitive, very aesthetic, ultra detailed, official art, masterpiece, amazing quality, highres, 1girl, "
+    "best quality, sensitive, very aesthetic, ultra detailed, official art, masterpiece, amazing quality, highres, 1girl, "
    ],
    "widgets_values_named": {
     "value": "original, 1girl, feet focus, (curvy:2),  bow, capelet, closed_mouth, cowboy_shot, crossed_bangs, dress, frilled_capelet, frilled_hairband, frills, hair_between_eyes, hair_bow, hair_ornament, hairband, long_hair, multiple_hair_bows, signature, solo, white_background, white_bow, white_capelet, white_dress, white_hair, white_hairband, x_hair_ornamen, @Cyicheng, @Haneru, @haiku89, photorealistic background ultra detailed, depth of field, full body, perfect feet, cinematic lighting,  <lora:Anima Bold v1:-2.00>,"
@@ -7146,7 +7146,7 @@
    },
    "widgets_values": [
     "",
-    "@Cyicheng, @Haneru, @Haku89"
+    "@Cyicheng, @Haneru, @haku89"
    ],
    "title": "Anima Artist Selector"
   },
@@ -7185,7 +7185,7 @@
    },
    "widgets_values": [
     "",
-    "rebecca cyberpunk, cyberpunk series"
+    "rebecca \\(cyberpunk\\), cyberpunk: edgerunners"
    ],
    "title": "Anima Character Selector"
   },
@@ -7263,7 +7263,7 @@
    },
    "widgets_values": [
     "",
-    "sci-fi storage room background, volumetric light, soft light, ambient lighting, Cyan magenta yellow details, brighter foreground, depth of view"
+    "sci-fi storage room background, volumetric light, soft light, ambient lighting, Cyan magenta yellow details, brighter foreground, depth of field"
    ],
    "title": "Anima Background Selector"
   },
@@ -7516,7 +7516,7 @@
    },
    "widgets_values": [
     "",
-    "fair skin, realistic skin, detailed skin, high contrast, curvy, toned, (tall:1.1), mature female, busty, white skin, colored skin, green eyes, red eyes, red pupils, green hair, long hair, twintail, leg tattoo, neck tattoo, stomach tattoo, red sclera, ass, soles, perfect feet, angry annoyed face, glitch art, chromatic aberration, negative space, chromatic distortion, Cyberpunk",
+    "curvy, toned, (tall:1.1), mature female, busty, white skin, colored skin, green eyes, red eyes, red pupils, green hair, long hair, twintails, leg tattoo, neck tattoo, stomach tattoo, red sclera, ass, soles, perfect feet, angry annoyed face, glitch art, chromatic aberration, negative space, chromatic distortion, Cyberpunk",
     ", "
    ]
   }

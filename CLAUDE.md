@@ -131,15 +131,18 @@ by the session proxy, but the commit is in `main`'s history).
   tag order** ([quality/meta/safety] [1girl] [character] [series] [artist] [general]). Chain (rewired):
   **168 → Character 1587 → Artist 1586 → General tags (StringConcatenate 1599, text in its 2nd box)
   → Clothing 1588 → Background 1589 → Pose 1590 → `Set_[Prompt]MainPrompt-Positive`**. 168 = quality/
-  safety/meta + `1girl`; Character `extra_text` = `rebecca cyberpunk, cyberpunk series`; Artist =
-  `@Cyicheng, @Haneru, @Haku89`; General = body/face/hair/tattoos/skin + style effects (glitch art,
+  safety/meta (no score tags) + `1girl`; Character `extra_text` = `rebecca \(cyberpunk\), cyberpunk: edgerunners`; Artist =
+  `@Cyicheng, @Haneru, @haku89`; General = body/face/hair/tattoos/skin + style effects (glitch art,
   chromatic aberration…); Clothing = `black jacket`; Background = room + lighting + `depth of view`;
   Pose = `full body`. Duplicates (`high contrast`, `best quality`) kept once; underscores → spaces
   (except `score_*`). The picker field `<section>_tags` is left empty on purpose (the picker restores
   its selection from that text and can drop non-catalog tags); `extra_text` is never rewritten.
-  Kept as the user wrote them (flagged, not changed): `@Haku89` (earlier prompt had `@haiku89`),
-  `depth of view` (booru tag is `depth of field`), `twintail` (tag is `twintails`), `rebecca cyberpunk`
-  / `cyberpunk series` (canonical: `rebecca (cyberpunk)`, `cyberpunk: edgerunners`), score tags.
+  Corrected per user: `@haku89`, `depth of field`, `twintails`, character = `rebecca \(cyberpunk\),
+  cyberpunk: edgerunners` (parens escaped so ComfyUI doesn't read them as weights; HaDeS escapes itself),
+  **no score tags in the positive** (kept in the negative), conflicting skin tags removed (`fair/realistic/
+  detailed skin`, `high contrast`) — the skin look comes from the pass-2 extra prompt, pass 1 sets the
+  ground via artist tags. Negative (node 250, and HaDeS) gained `plastic skin, waxy skin, glossy skin,
+  oily skin, specular highlights, airbrushed` against the plasticky/sloppy surface.
   Selector widgets_values = `[<section>_tags, extra_text]`; nodes laid out in two columns beside 168.
 - `<lora:Anima Bold v1:-2.00>` was plain text since LoraManager left (it did nothing). It's now a
   real entry in **both** Anima Multi LoRA Loaders (1584 pass 1, 1585 pass 2):
