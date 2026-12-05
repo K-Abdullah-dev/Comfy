@@ -104,6 +104,7 @@ drifted (LoraManager made `loras`/`text` required; Aaalice ResolutionPreset made
 | ComfyUI-Impact-Pack | **`e41e6cd7`** (v9.5, 2026-12-05) | FaceDetailer + SAMLoader for hades detailers. Repo has *no release tags* and many commits per day → pin a SHA. Needs ComfyUI ≥ 0.3.63. |
 | ComfyUI-Impact-Subpack | **tag `1.3.6`** | `UltralyticsDetectorProvider` lives HERE, not in Impact Pack. Requires `ultralytics>=8.3.162`. |
 | HaDeS-Anima-Suite | **`3c0a6036`** (v0.4.7, 2026-11-03) | Core of the hades workflow. Pre-1.0 → interfaces may still move; keep pinned. |
+| `nodes/comfy_beta57` (repo-owned) | fetched from this repo's `main` | Registers scheduler **`beta57`** (= core `beta_scheduler` α0.5 β0.7) in ComfyUI's global list so KSampler/KSamplerAdvanced dropdowns have it. Same 3 lines RES4LYF uses (`__init__.py` L28-30; RES4LYF not installed — big pack, extra deps). HaDeS's `anima_beta57` is the same curve but exists only inside HaDeS samplers. Never run here (no torch) — verified by reading. |
 
 Re-deriving a pin: read each node's `properties.ver` (commit SHA) in the workflow JSON, map
 to dates in the pack's history, pin the **newest** stamp (LoraManager: first release tag
@@ -129,6 +130,26 @@ by the session proxy, but the commit is in `main`'s history).
 - The default prompt still contains `<lora:Anima Bold v1:-2.00>` — with LoraManager gone that
   is **plain text**, not a LoRA.
 - Runbook #9 bug (StringConcatenate None) is fixed in all 7 sampler/refine passes (`548eea4`).
+- **Dual Sampler Hi-Res Fix (node 701; renamed 2026-12-05 from `BaseImage Gen (DualSampler)`; group `[🎨Txt2Img]Dual Sampler Hi-Res Fix (pick one)`, A-panel page `🎨Dual Sampler Hi-Res Fix`)** — instance widgets: `value` = **Total Steps** (inner
+  PrimitiveInt 801), `value_1` = **Sampler Switch Step** (802). Inner KSamplerAdvanced 1245
+  (pass 1) runs steps 0 → Total (its `end_at_step` is wired to Total, so pass 1 finishes the
+  image); the latent is upscaled ×`scale` (SesquiLatentUpscale, instance `scale` = 1.35) and 1246
+  (pass 2, **add_noise on**) re-noises it to the switch step's noise level and denoises switch → Total
+  — a hi-res fix whose strength is set by the switch step (lower = more change). Authored this way
+  by Aaalice (same wiring in `workflow_english.json`). User defaults set 2026-12-05: **46 total, pass 2
+  from 35; pass 1 `seeds_3` / `sgm_uniform`; pass 2 `er_sde` / `beta57`**; CFG is 1 on both
+  passes (as authored — at CFG 1 the negative prompt has no effect). `seeds_3` costs ~3 model
+  calls per step, so pass 1 is the slow part. The A-panel **baseline preset 0**
+  (`Default-Anima-2.9B-Turbo-Silvermoon`) was synced to these values so applying it doesn't revert
+  them; presets 1 (Silvermoon) and 2 (Krea2) left as the user had them.
+- **Pass-2 scheduler sets pass-2 strength.** KSamplerAdvanced builds the full 46-step schedule
+  and pass 2 starts at the switch step, so the noise it re-adds = that scheduler's σ at the switch
+  step (Anima = flow, shift 3.0; computed by re-implementing ComfyUI's scheduler code):
+  at step 35/46 → **beta57 22.7 %**, beta 37 %, sgm_uniform ≈49 %, simple 49 %, normal 47 %,
+  karras ≈2 % (useless here). beta57 switch-step guide: 38→13 %, 35→23 %, 32→33 %, 30→40 %,
+  28→47 %, 25→57 %. beta57 also spends its last steps at very low noise (final σ 0.006 vs 0.07
+  for sgm_uniform) = crisp fine detail. HaDeS's Anima-tuned dual presets pair pass 2 with
+  `anima_beta57` (= beta57) and `er_sde` / `euler_ancestral` / `euler`.
 
 ### workflow_english_hades.json (new, 2026-12-05 — NOT yet queue-tested)
 HaDeS-Anima-Suite core + the parts the user actually uses. No A-panel, no LoraManager, no

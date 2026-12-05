@@ -1782,18 +1782,18 @@
     ]
    },
    "widgets_values": [
+    46,
     35,
-    12,
     1.35,
     "Wan 2.1",
     976060447306432,
     1,
-    "er_sde",
-    "simple",
+    "seeds_3",
+    "sgm_uniform",
     false,
     1,
     "er_sde",
-    "simple",
+    "beta57",
     true,
     "%date:yyyy-MM-dd%/%seed%_BaseImage(DualSampler)",
     true,
@@ -8178,7 +8178,7 @@
   },
   {
    "id": 13,
-   "title": "[\ud83c\udfa8Txt2Img]BaseImage-DualSampler (pick one)",
+   "title": "[\ud83c\udfa8Txt2Img]Dual Sampler Hi-Res Fix (pick one)",
    "bounding": [
     -2910,
     -2380,
@@ -8220,7 +8220,7 @@
   },
   {
    "id": 24,
-   "title": "BaseImage(Dual) Preview",
+   "title": "Dual Sampler Hi-Res Fix Preview",
    "bounding": [
     -7530,
     -680,
@@ -13571,7 +13571,7 @@
     },
     "revision": 0,
     "config": {},
-    "name": "BaseImage Gen (DualSampler)",
+    "name": "Dual Sampler Hi-Res Fix",
     "inputNode": {
      "id": -10,
      "bounding": [
@@ -40335,7 +40335,7 @@
     },
     {
      "id": "page_871e3dfc-b49a-445d-b606-7ad695323186",
-     "name": "\ud83c\udfa8DualSampler Base Params",
+     "name": "\ud83c\udfa8Dual Sampler Hi-Res Fix",
      "gridColumns": 12,
      "tone": null,
      "items": [
@@ -44612,7 +44612,7 @@
        },
        {
         "id": "page_871e3dfc-b49a-445d-b606-7ad695323186",
-        "name": "\ud83c\udfa8DualSampler Base Params",
+        "name": "\ud83c\udfa8Dual Sampler Hi-Res Fix",
         "gridColumns": 12,
         "tone": null,
         "items": [
@@ -49005,7 +49005,7 @@
       "[\"subgraph-widget\",\"host_c959b807-ee66-41bc-a041-74a85547cc20\",\"promoted:[\\\"801\\\",\\\"value\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "number",
        "payload": {
-        "value": 35,
+        "value": 46,
         "control_after_generate": "fixed"
        }
       },
@@ -49027,7 +49027,7 @@
       },
       "[\"subgraph-widget\",\"host_c959b807-ee66-41bc-a041-74a85547cc20\",\"promoted:[\\\"1246\\\",\\\"scheduler\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "string",
-       "payload": "simple"
+       "payload": "beta57"
       },
       "[\"subgraph-widget\",\"host_c959b807-ee66-41bc-a041-74a85547cc20\",\"promoted:[\\\"1108\\\",\\\"enabled\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "boolean",
@@ -49079,11 +49079,11 @@
       },
       "[\"subgraph-widget\",\"host_c959b807-ee66-41bc-a041-74a85547cc20\",\"promoted:[\\\"1245\\\",\\\"sampler_name\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "string",
-       "payload": "er_sde"
+       "payload": "seeds_3"
       },
       "[\"subgraph-widget\",\"host_c959b807-ee66-41bc-a041-74a85547cc20\",\"promoted:[\\\"1245\\\",\\\"scheduler\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "string",
-       "payload": "simple"
+       "payload": "sgm_uniform"
       },
       "[\"subgraph-widget\",\"host_c959b807-ee66-41bc-a041-74a85547cc20\",\"promoted:[\\\"538\\\",\\\"switch\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "boolean",
@@ -49099,7 +49099,7 @@
       "[\"subgraph-widget\",\"host_c959b807-ee66-41bc-a041-74a85547cc20\",\"promoted:[\\\"802\\\",\\\"value\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "number",
        "payload": {
-        "value": 12,
+        "value": 35,
         "control_after_generate": "fixed"
        }
       },
@@ -50925,7 +50925,7 @@
        },
        {
         "id": "page_871e3dfc-b49a-445d-b606-7ad695323186",
-        "name": "\ud83c\udfa8DualSampler Base Params",
+        "name": "\ud83c\udfa8Dual Sampler Hi-Res Fix",
         "gridColumns": 12,
         "tone": null,
         "items": [
@@ -57212,7 +57212,7 @@
        },
        {
         "id": "page_871e3dfc-b49a-445d-b606-7ad695323186",
-        "name": "\ud83c\udfa8DualSampler Base Params",
+        "name": "\ud83c\udfa8Dual Sampler Hi-Res Fix",
         "gridColumns": 12,
         "tone": null,
         "items": [
@@ -62290,7 +62290,7 @@
     },
     {
      "groupId": "24",
-     "label": "BaseImage(Dual) Preview",
+     "label": "Dual Sampler Hi-Res Fix Preview",
      "offset": {
       "x": 0,
       "y": -100

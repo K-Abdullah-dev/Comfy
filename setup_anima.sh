@@ -189,6 +189,13 @@ install_nodes () {
   clone https://github.com/nregret/Comfyui-Anima-Tools.git     0aeab65241893d9783946892c8b215f09f96ab27  # Anima-Tools (PINNED v3.4.2): artist/char/clothing/bg/pose pickers + Danbooru + own Multi LoRA Loader — used by the animatools workflow variant
   clone https://github.com/yolain/ComfyUI-Easy-Use             f141539dfea4e69ac742967d5380cf97d60c007d  # Easy-Use (PINNED 2026-11-20): drives workflow_english_xyplot.json — easy diffusionModelLoader (Anima/Qwen) + XYPlotAdvanced + fullkSampler for A1111-style parameter grids; also easy imageChooser (the hades workflow's "confirm base image" pause gate)
   clone https://github.com/Devildonia/HaDeS-Anima-Suite        3c0a60363fab44828270128f6180e9066342c904  # HaDeS Anima Suite v0.4.7 (PINNED 2026-11-03): Anima-native loaders, LoRA loader, Prompt Studio, single/dual-pass samplers — the core of workflow_english_hades.json
+  # beta57 scheduler (beta, alpha=0.5 beta=0.7) for every KSampler dropdown — the animatools
+  # DualSampler's pass 2 uses it. Repo-owned shim (same 3 lines RES4LYF uses), not all of RES4LYF.
+  echo "  GET: custom_nodes/comfy_beta57 (repo shim)"
+  mkdir -p "$COMFY_ROOT/custom_nodes/comfy_beta57"
+  if ! curl -sL "${API_OPTS[@]}" -o "$COMFY_ROOT/custom_nodes/comfy_beta57/__init__.py" \
+       "https://raw.githubusercontent.com/K-Abdullah-dev/Comfy/main/nodes/comfy_beta57/__init__.py"; then
+    echo "  !! FAILED: beta57 shim"; FAILS+=("beta57 scheduler shim"); fi
   # NOTE: the workflow also references nvidia-rtx-vsr-pro / storyAura/DLSS5-Comfyui
   # (the "NvidiaUpscale" group). Those are Windows + RTX-desktop DLSS nodes and do NOT
   # run on a Linux cloud GPU, so they are intentionally NOT installed. Leave that group
