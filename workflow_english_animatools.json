@@ -1,8 +1,8 @@
 {
  "id": "animatools-42e812b9",
  "revision": 0,
- "last_node_id": 1598,
- "last_link_id": 2718,
+ "last_node_id": 1599,
+ "last_link_id": 2719,
  "nodes": [
   {
    "id": 167,
@@ -1787,11 +1787,11 @@
     1.35,
     "Wan 2.1",
     976060447306432,
-    1,
+    4.6,
     "seeds_3",
     "sgm_uniform",
     false,
-    3.5,
+    4.6,
     "er_sde",
     "beta57",
     true,
@@ -2818,7 +2818,7 @@
     "aaaliceControlHostId": "host_e79a5102-004f-408a-9991-c39d2d03e32a"
    },
    "widgets_values": [
-    true,
+    false,
     false
    ],
    "widgets_values_named": {
@@ -6460,7 +6460,7 @@
     "aaaliceControlHostId": "host_0d4f25d4-2998-4911-a336-902ba1b97567"
    },
    "widgets_values": [
-    "original, 1girl, solo, (curvy:2), white_hair, long_hair, crossed_bangs, hair_between_eyes, closed_mouth, perfect feet, signature, "
+    "best quality, score_7, score_9, sensitive, very aesthetic, ultra detailed, official art, masterpiece, amazing quality, highres, 1girl, "
    ],
    "widgets_values_named": {
     "value": "original, 1girl, feet focus, (curvy:2),  bow, capelet, closed_mouth, cowboy_shot, crossed_bangs, dress, frilled_capelet, frilled_hairband, frills, hair_between_eyes, hair_bow, hair_ornament, hairband, long_hair, multiple_hair_bows, signature, solo, white_background, white_bow, white_capelet, white_dress, white_hair, white_hairband, x_hair_ornamen, @Cyicheng, @Haneru, @haiku89, photorealistic background ultra detailed, depth of field, full body, perfect feet, cinematic lighting,  <lora:Anima Bold v1:-2.00>,"
@@ -7115,51 +7115,12 @@
    "id": 1586,
    "type": "AnimaArtistSelector",
    "pos": [
-    -7790,
-    -1410
+    -7540,
+    -1270
    ],
    "size": [
-    300,
-    120
-   ],
-   "flags": {},
-   "order": 0,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "opt_prompt",
-     "type": "STRING",
-     "link": 2702
-    }
-   ],
-   "outputs": [
-    {
-     "name": "text",
-     "type": "STRING",
-     "links": [
-      2703
-     ]
-    }
-   ],
-   "properties": {
-    "cnr_id": "comfyui-anima-tools"
-   },
-   "widgets_values": [
-    "",
-    "@Cyicheng, @Haneru, @haiku89"
-   ],
-   "title": "Anima Artist Selector"
-  },
-  {
-   "id": 1587,
-   "type": "AnimaCharacterSelector",
-   "pos": [
-    -7460,
-    -1410
-   ],
-   "size": [
-    300,
-    120
+    465,
+    220
    ],
    "flags": {},
    "order": 0,
@@ -7185,20 +7146,20 @@
    },
    "widgets_values": [
     "",
-    ""
+    "@Cyicheng, @Haneru, @Haku89"
    ],
-   "title": "Anima Character Selector"
+   "title": "Anima Artist Selector"
   },
   {
-   "id": 1588,
-   "type": "AnimaClothingSelector",
+   "id": 1587,
+   "type": "AnimaCharacterSelector",
    "pos": [
-    -7130,
-    -1410
+    -7540,
+    -1530
    ],
    "size": [
-    300,
-    120
+    465,
+    220
    ],
    "flags": {},
    "order": 0,
@@ -7207,7 +7168,46 @@
     {
      "name": "opt_prompt",
      "type": "STRING",
-     "link": 2704
+     "link": 2702
+    }
+   ],
+   "outputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "links": [
+      2703
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-anima-tools"
+   },
+   "widgets_values": [
+    "",
+    "rebecca cyberpunk, cyberpunk series"
+   ],
+   "title": "Anima Character Selector"
+  },
+  {
+   "id": 1588,
+   "type": "AnimaClothingSelector",
+   "pos": [
+    -6305,
+    -1530
+   ],
+   "size": [
+    465,
+    220
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "opt_prompt",
+     "type": "STRING",
+     "link": 2719
     }
    ],
    "outputs": [
@@ -7224,7 +7224,7 @@
    },
    "widgets_values": [
     "",
-    "dress, white_dress, capelet, white_capelet, frilled_capelet, frills, bow, white_bow, hairband, white_hairband, frilled_hairband, hair_bow, multiple_hair_bows, hair_ornament, x_hair_ornament"
+    "black jacket"
    ],
    "title": "Anima Clothing Selector"
   },
@@ -7232,12 +7232,12 @@
    "id": 1589,
    "type": "AnimaBackgroundSelector",
    "pos": [
-    -6800,
-    -1410
+    -6305,
+    -1270
    ],
    "size": [
-    300,
-    120
+    465,
+    220
    ],
    "flags": {},
    "order": 0,
@@ -7263,7 +7263,7 @@
    },
    "widgets_values": [
     "",
-    "white_background, photorealistic background ultra detailed, depth of field, cinematic lighting"
+    "sci-fi storage room background, volumetric light, soft light, ambient lighting, Cyan magenta yellow details, brighter foreground, depth of view"
    ],
    "title": "Anima Background Selector"
   },
@@ -7271,12 +7271,12 @@
    "id": 1590,
    "type": "AnimaPoseSelector",
    "pos": [
-    -6470,
-    -1410
+    -6305,
+    -1010
    ],
    "size": [
-    300,
-    120
+    465,
+    220
    ],
    "flags": {},
    "order": 0,
@@ -7302,7 +7302,7 @@
    },
    "widgets_values": [
     "",
-    "full body, cowboy_shot, feet focus"
+    "full body"
    ],
    "title": "Anima Pose Selector"
   },
@@ -7467,6 +7467,58 @@
    },
    "color": "#232",
    "bgcolor": "#353"
+  },
+  {
+   "id": 1599,
+   "type": "StringConcatenate",
+   "pos": [
+    -7540,
+    -1010
+   ],
+   "size": [
+    465,
+    220
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "string_a",
+     "type": "STRING",
+     "widget": {
+      "name": "string_a"
+     },
+     "link": 2704
+    },
+    {
+     "name": "string_b",
+     "type": "STRING",
+     "widget": {
+      "name": "string_b"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      2719
+     ]
+    }
+   ],
+   "title": "General tags (appearance, style, effects) - type in the 2nd box",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "StringConcatenate"
+   },
+   "widgets_values": [
+    "",
+    "fair skin, realistic skin, detailed skin, high contrast, curvy, toned, (tall:1.1), mature female, busty, white skin, colored skin, green eyes, red eyes, red pupils, green hair, long hair, twintail, leg tattoo, neck tattoo, stomach tattoo, red sclera, ass, soles, perfect feet, angry annoyed face, glitch art, chromatic aberration, negative space, chromatic distortion, Cyberpunk",
+    ", "
+   ]
   }
  ],
  "links": [
@@ -8106,23 +8158,23 @@
    2702,
    168,
    0,
-   1586,
+   1587,
    0,
    "STRING"
   ],
   [
    2703,
-   1586,
-   0,
    1587,
+   0,
+   1586,
    0,
    "STRING"
   ],
   [
    2704,
-   1587,
+   1586,
    0,
-   1588,
+   1599,
    0,
    "STRING"
   ],
@@ -8195,6 +8247,14 @@
    1592,
    0,
    1594,
+   0,
+   "STRING"
+  ],
+  [
+   2719,
+   1599,
+   0,
+   1588,
    0,
    "STRING"
   ]
@@ -49279,7 +49339,7 @@
       },
       "[\"subgraph-widget\",\"host_e79a5102-004f-408a-9991-c39d2d03e32a\",\"promoted:[\\\"1002\\\",\\\"switch\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "boolean",
-       "payload": true
+       "payload": false
       },
       "[\"subgraph-widget\",\"host_49d7435c-e923-40f9-8b4b-823c60168c7a\",\"promoted:[\\\"1018\\\",\\\"switch\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "boolean",
@@ -49492,7 +49552,7 @@
       },
       "[\"subgraph-widget\",\"host_c959b807-ee66-41bc-a041-74a85547cc20\",\"promoted:[\\\"1246\\\",\\\"cfg\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "number",
-       "payload": 3.5
+       "payload": 4.6
       },
       "[\"subgraph-widget\",\"host_49d7435c-e923-40f9-8b4b-823c60168c7a\",\"promoted:[\\\"1023\\\",\\\"value\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "boolean",
@@ -49508,7 +49568,7 @@
       },
       "[\"subgraph-widget\",\"host_c959b807-ee66-41bc-a041-74a85547cc20\",\"promoted:[\\\"1245\\\",\\\"cfg\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "number",
-       "payload": 1
+       "payload": 4.6
       },
       "[\"subgraph-widget\",\"host_c959b807-ee66-41bc-a041-74a85547cc20\",\"promoted:[\\\"1245\\\",\\\"sampler_name\\\",null]\",\"comfy-native-widget\"]": {
        "valueType": "string",

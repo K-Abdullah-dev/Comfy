@@ -127,14 +127,20 @@ by the session proxy, but the commit is in `main`'s history).
   Old Aaalice selectors/BooruGallery/previews and the `[Image]GalleryImage` channel were
   removed; orphaned string channels fed by one empty-string node (1583).
 - Only LoraManager node left: benign **Metadata Overwrite** (1350) in Face Refine.
-- **Prompt is spread over the selectors (2026-12-05).** Node 168 holds base tags (count, body,
-  hair, face, quality); artists / clothing+accessories / background+lighting / framing+pose sit
-  in each selector's **`extra_text`** (Artist 1586 writes the `@` itself there). The picker field
-  `<section>_tags` is left empty on purpose: the picker restores its selection from that text and
-  can drop non-catalog tags, `extra_text` is never rewritten. Chain output = 168, then Artist,
-  Character, Clothing, Background, Pose (each appends; no dedupe). `x_hair_ornamen` typo fixed.
-  Known contradictions kept as the user wrote them: `white_background` vs `photorealistic
-  background…`, `full body` vs `cowboy_shot`, `feet focus` with `cowboy_shot`.
+- **Default prompt = the user's Rebecca/cyberpunk prompt (2026-12-05), spread over the chain in Anima
+  tag order** ([quality/meta/safety] [1girl] [character] [series] [artist] [general]). Chain (rewired):
+  **168 → Character 1587 → Artist 1586 → General tags (StringConcatenate 1599, text in its 2nd box)
+  → Clothing 1588 → Background 1589 → Pose 1590 → `Set_[Prompt]MainPrompt-Positive`**. 168 = quality/
+  safety/meta + `1girl`; Character `extra_text` = `rebecca cyberpunk, cyberpunk series`; Artist =
+  `@Cyicheng, @Haneru, @Haku89`; General = body/face/hair/tattoos/skin + style effects (glitch art,
+  chromatic aberration…); Clothing = `black jacket`; Background = room + lighting + `depth of view`;
+  Pose = `full body`. Duplicates (`high contrast`, `best quality`) kept once; underscores → spaces
+  (except `score_*`). The picker field `<section>_tags` is left empty on purpose (the picker restores
+  its selection from that text and can drop non-catalog tags); `extra_text` is never rewritten.
+  Kept as the user wrote them (flagged, not changed): `@Haku89` (earlier prompt had `@haiku89`),
+  `depth of view` (booru tag is `depth of field`), `twintail` (tag is `twintails`), `rebecca cyberpunk`
+  / `cyberpunk series` (canonical: `rebecca (cyberpunk)`, `cyberpunk: edgerunners`), score tags.
+  Selector widgets_values = `[<section>_tags, extra_text]`; nodes laid out in two columns beside 168.
 - `<lora:Anima Bold v1:-2.00>` was plain text since LoraManager left (it did nothing). It's now a
   real entry in **both** Anima Multi LoRA Loaders (1584 pass 1, 1585 pass 2):
   `[{"name":"Anima Bold v1.safetensors","strength_model":-2.0,"enabled":true}]` (MODEL-only).
@@ -143,10 +149,9 @@ by the session proxy, but the commit is in `main`'s history).
   two text boxes → `Set_[Prompt]Pass2ExtraPositive/Negative`. Inside the pass-2 Pipeline Get
   subgraph (`c0e10b06`, used only by node 1026) the encoders' text = StringConcatenate(FinalPositive
   or FinalNegative, extra). Default extras = the user's soft-shading / film-grain skin look and
-  `shiny skin, oily skin, sweat, glossy, specular highlights`. To make them bite: **pass-2 CFG
-  1 → 3.5** and pass-2 **Zero-out Negative Cond off** (instance 1026 `switch` False; it was on,
-  which replaced pass 2's negative with zeros). Baseline preset 0 synced; pass 1 unchanged (CFG 1,
-  zero-out on).
+  `shiny skin, oily skin, sweat, glossy, specular highlights`. **CFG 4.6 on both passes**
+  (user, 2026-12-05) and **Zero-out Negative Cond off on both** Pipeline Gets (1010 pass 1, 1026
+  pass 2 `switch` False — on, it replaces the negative with zeros). Baseline preset 0 synced.
 - Runbook #9 bug (StringConcatenate None) is fixed in all 7 sampler/refine passes (`548eea4`).
 - **Dual Sampler Hi-Res Fix (node 701; renamed 2026-12-05 from `BaseImage Gen (DualSampler)`; group `[🎨Txt2Img]Dual Sampler Hi-Res Fix (pick one)`, A-panel page `🎨Dual Sampler Hi-Res Fix`)** — instance widgets: `value` = **Total Steps** (inner
   PrimitiveInt 801), `value_1` = **Sampler Switch Step** (802). Inner KSamplerAdvanced 1245
@@ -155,8 +160,8 @@ by the session proxy, but the commit is in `main`'s history).
   (pass 2, **add_noise on**) re-noises it to the switch step's noise level and denoises switch → Total
   — a hi-res fix whose strength is set by the switch step (lower = more change). Authored this way
   by Aaalice (same wiring in `workflow_english.json`). User defaults set 2026-12-05: **46 total, pass 2
-  from 35; pass 1 `seeds_3` / `sgm_uniform`; pass 2 `er_sde` / `beta57`**; CFG is 1 on both
-  passes (as authored — at CFG 1 the negative prompt has no effect). `seeds_3` costs ~3 model
+  from 35; pass 1 `seeds_3` / `sgm_uniform`; pass 2 `er_sde` / `beta57`**; **CFG 4.6 on both
+  passes** (authored as 1; at CFG 1 the negative prompt has no effect). `seeds_3` costs ~3 model
   calls per step, so pass 1 is the slow part. The A-panel **baseline preset 0**
   (`Default-Anima-2.9B-Turbo-Silvermoon`) was synced to these values so applying it doesn't revert
   them; presets 1 (Silvermoon) and 2 (Krea2) left as the user had them.
@@ -179,11 +184,11 @@ interrogator/gallery, no ComfySwitch subgraphs. 58 nodes, 11 groups:
   `Anima Bold v1.safetensors` @ **-2.0**, strength_clip 0.0 = same as the old MODEL-only
   behaviour), `SAMLoader` (sam_vit_b).
 - **Prompt + canvas**: `HaDeSAnimaPromptStudio` (variant "Anima Base 2B (Keep Quality Tags)",
-  style "Standard Anime / Illustration", the user's default prompt/negative with the
-  `<lora:…>` text removed) fed by LoRA A's CLIP; `EmptySD3LatentImage` 896×1152 (16-ch).
+  style "Standard Anime / Illustration", the user's default prompt in its fields —
+  `character_tag` / `artist_tag` / positive — and the original negative) fed by LoRA A's CLIP; `EmptySD3LatentImage` 896×1152 (16-ch).
 - **STAGE 1 Base + confirm**: `HaDeSAnimaDualPassKSampler` (LoRA A → `model`, LoRA B →
-  `model_pass2`; HiRes-Standard values: 30 steps er_sde/normal cfg 4.5 → ×1.5 VP-bicubic →
-  16 steps er_sde/anima_beta57 cfg 4.0 denoise 0.42 shift 3.6) → **`easy imageChooser`**
+  `model_pass2`; HiRes-Standard values: 30 steps er_sde/normal cfg **4.6** → ×1.5 VP-bicubic →
+  16 steps er_sde/anima_beta57 cfg **4.6** denoise 0.42 shift 3.6) → **`easy imageChooser`**
   ("Always Pause"): the run stops, user clicks the image and presses Progress.
 - **STAGE 2/3/4 Face / Eyes / Hands**: Impact `FaceDetailer` ×3 in a chain. Detectors:
   `bbox/face_yolov9c.pt`, `segm/Anzhc Eyes -seg-hd.pt` (segm → bbox+segm), `bbox/hand_yolov9c.pt`;
