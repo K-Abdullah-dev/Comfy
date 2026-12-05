@@ -624,11 +624,11 @@
     "",
     "",
     "",
+    "",
     0,
     "",
     1,
-    "ding.mp3",
-    ""
+    "ding.mp3"
    ],
    "title": "CONFIRM base image - tap it + Send = continue, Cancel = discard"
   },

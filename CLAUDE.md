@@ -200,7 +200,9 @@ interrogator/gallery, no ComfySwitch subgraphs. 58 nodes, 11 groups:
 - **STAGE 1 Base + confirm**: `HaDeSAnimaDualPassKSampler` (LoRA A → `model`, LoRA B →
   `model_pass2`; HiRes-Standard values: 30 steps er_sde/normal cfg **4.6** → ×1.5 VP-bicubic →
   16 steps er_sde/anima_beta57 cfg **4.6** denoise 0.42 shift 3.6) → **`Image Filter`** (cg-image-filter,
-  node 10; timeout 3600 s, on timeout `send none`): a popup shows the base image — tap it + **Send** =
+  node 10; timeout 3600 s, on timeout `send none`; widgets_values order = **non-advanced first, then
+  advanced** — `timeout, ontimeout, tip, graph_id, extra1-3, pick_list_start, pick_list, video_frames,
+  audiofile` — learned from the box's validation errors; V3 `advanced=True` inputs go last): a popup shows the base image — tap it + **Send** =
   continue to the detailers; **Cancel** = discard (run stops), press Run again → new seed (seed is
   `randomize`). Replaced `easy imageChooser` on 2026-12-05: on the box it drew neither the image nor
   its buttons (Nodes 2.0 was OFF — not the cause; Easy-Use's chooser JS draws onto the canvas and
