@@ -1,0 +1,4354 @@
+{
+ "id": "hades-anima-0001",
+ "revision": 0,
+ "last_node_id": 58,
+ "last_link_id": 104,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "HaDeSAnimaModelLoader",
+   "pos": [
+    600,
+    70
+   ],
+   "size": [
+    400,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "links": [
+      1,
+      3
+     ]
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "hades-anima-suite",
+    "ver": "0.4.7",
+    "Node name for S&R": "HaDeSAnimaModelLoader"
+   },
+   "widgets_values": [
+    "miaomiaoHaremAnima.safetensors",
+    "default",
+    3.0,
+    true,
+    "None"
+   ],
+   "title": "Anima model (MiaoMiao Harem)"
+  },
+  {
+   "id": 2,
+   "type": "HaDeSAnimaCLIPLoader",
+   "pos": [
+    600,
+    340
+   ],
+   "size": [
+    400,
+    200
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "hades-anima-suite",
+    "ver": "0.4.7",
+    "Node name for S&R": "HaDeSAnimaCLIPLoader"
+   },
+   "widgets_values": [
+    "qwen_3_06b_base.safetensors",
+    "default (GPU Dynamic)",
+    "auto",
+    true
+   ],
+   "title": "Anima text encoder (Qwen3-0.6B)"
+  },
+  {
+   "id": 3,
+   "type": "HaDeSAnimaVAELoader",
+   "pos": [
+    600,
+    580
+   ],
+   "size": [
+    400,
+    150
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "vae",
+     "type": "VAE",
+     "links": [
+      10,
+      16,
+      26,
+      36,
+      75,
+      82,
+      92,
+      99
+     ]
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "hades-anima-suite",
+    "ver": "0.4.7",
+    "Node name for S&R": "HaDeSAnimaVAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors",
+    "bfloat16 (Recommended Wan21)"
+   ],
+   "title": "Anima VAE (16-ch)"
+  },
+  {
+   "id": 4,
+   "type": "HaDeSAnimaUniversalLoraLoader",
+   "pos": [
+    1040,
+    70
+   ],
+   "size": [
+    420,
+    340
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      5,
+      14,
+      24,
+      34,
+      78,
+      95
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      4,
+      15,
+      25,
+      35
+     ]
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "hades-anima-suite",
+    "ver": "0.4.7",
+    "Node name for S&R": "HaDeSAnimaUniversalLoraLoader"
+   },
+   "widgets_values": [
+    "Anima Bold v1.safetensors",
+    -2.0,
+    true,
+    false,
+    false,
+    "Anima_ComfyNative_LoRA",
+    0.0
+   ],
+   "title": "LoRA A - pass 1 + prompt/detailers (bypass = none)"
+  },
+  {
+   "id": 5,
+   "type": "HaDeSAnimaUniversalLoraLoader",
+   "pos": [
+    1040,
+    450
+   ],
+   "size": [
+    420,
+    340
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      6
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": null
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "hades-anima-suite",
+    "ver": "0.4.7",
+    "Node name for S&R": "HaDeSAnimaUniversalLoraLoader"
+   },
+   "widgets_values": [
+    "Anima Bold v1.safetensors",
+    -2.0,
+    true,
+    false,
+    false,
+    "Anima_ComfyNative_LoRA",
+    0.0
+   ],
+   "title": "LoRA B - pass 2 refine only (bypass = none)"
+  },
+  {
+   "id": 6,
+   "type": "SAMLoader",
+   "pos": [
+    1040,
+    830
+   ],
+   "size": [
+    400,
+    110
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "SAM_MODEL",
+     "type": "SAM_MODEL",
+     "links": [
+      21,
+      41
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-pack",
+    "ver": "9.5",
+    "Node name for S&R": "SAMLoader"
+   },
+   "widgets_values": [
+    "sam_vit_b_01ec64.pth",
+    "AUTO"
+   ],
+   "title": "SAM (face + hand masks)"
+  },
+  {
+   "id": 7,
+   "type": "HaDeSAnimaPromptStudio",
+   "pos": [
+    1610,
+    70
+   ],
+   "size": [
+    540,
+    780
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4,
+     "shape": 7
+    },
+    {
+     "name": "artist",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "character",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      7,
+      17,
+      27,
+      37,
+      79,
+      96
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      8,
+      18,
+      28,
+      38,
+      80,
+      97
+     ]
+    },
+    {
+     "name": "positive_string",
+     "type": "STRING",
+     "links": [
+      12,
+      22,
+      32
+     ]
+    },
+    {
+     "name": "negative_string",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "hades-anima-suite",
+    "ver": "0.4.7",
+    "Node name for S&R": "HaDeSAnimaPromptStudio"
+   },
+   "widgets_values": [
+    "Anima Base 2B (Keep Quality Tags)",
+    "Standard Anime / Illustration",
+    true,
+    1.0,
+    "",
+    "",
+    "original, 1girl, feet focus, (curvy:2), bow, capelet, closed_mouth, cowboy_shot, crossed_bangs, dress, frilled_capelet, frilled_hairband, frills, hair_between_eyes, hair_bow, hair_ornament, hairband, long_hair, multiple_hair_bows, signature, solo, white_background, white_bow, white_capelet, white_dress, white_hair, white_hairband, x_hair_ornamen, @Cyicheng, @Haneru, @haiku89, photorealistic background ultra detailed, depth of field, full body, perfect feet, cinematic lighting",
+    "worst quality, low quality, score_1, score_2, score_3, blurry, jpeg artifacts, sepia, wet skin, shiny skin, cartoon, sketch, white background, bad anatomy, out of focus",
+    "Canonical (1 Trigger + Title)",
+    "ye-pop",
+    ""
+   ],
+   "title": "Prompt Studio (your prompt lives here)"
+  },
+  {
+   "id": 8,
+   "type": "EmptySD3LatentImage",
+   "pos": [
+    1610,
+    890
+   ],
+   "size": [
+    360,
+    150
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "EmptySD3LatentImage"
+   },
+   "widgets_values": [
+    896,
+    1152,
+    1
+   ],
+   "title": "Canvas (16-ch latent; batch >1 = pick at confirm)"
+  },
+  {
+   "id": 9,
+   "type": "HaDeSAnimaDualPassKSampler",
+   "pos": [
+    30,
+    1530
+   ],
+   "size": [
+    460,
+    720
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 5
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 7
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 8
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 9
+    },
+    {
+     "name": "model_pass2",
+     "type": "MODEL",
+     "link": 6,
+     "shape": 7
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 10,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "final_latent",
+     "type": "LATENT",
+     "links": null
+    },
+    {
+     "name": "pass1_latent",
+     "type": "LATENT",
+     "links": null
+    },
+    {
+     "name": "decoded_image",
+     "type": "IMAGE",
+     "links": [
+      11
+     ]
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "hades-anima-suite",
+    "ver": "0.4.7",
+    "Node name for S&R": "HaDeSAnimaDualPassKSampler"
+   },
+   "widgets_values": [
+    "Manual (Use Widget Settings)",
+    0,
+    "randomize",
+    30,
+    4.5,
+    "er_sde",
+    "normal",
+    1.0,
+    0.0,
+    "Latent 16ch Variance-Preserving Bicubic",
+    1.5,
+    16,
+    4.0,
+    "er_sde",
+    "anima_beta57",
+    0.42,
+    3.6
+   ],
+   "title": "Base image - dual pass (compose > upscale x1.5 > refine)"
+  },
+  {
+   "id": 10,
+   "type": "easy imageChooser",
+   "pos": [
+    530,
+    1530
+   ],
+   "size": [
+    520,
+    640
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 11,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      13,
+      43
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-easy-use",
+    "ver": "f141539dfea4e69ac742967d5380cf97d60c007d",
+    "Node name for S&R": "easy imageChooser"
+   },
+   "widgets_values": [
+    "Always Pause",
+    1.0
+   ],
+   "title": "CONFIRM base image (click it, then Progress)"
+  },
+  {
+   "id": 11,
+   "type": "UltralyticsDetectorProvider",
+   "pos": [
+    1200,
+    1530
+   ],
+   "size": [
+    400,
+    90
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "BBOX_DETECTOR",
+     "type": "BBOX_DETECTOR",
+     "links": [
+      19
+     ]
+    },
+    {
+     "name": "SEGM_DETECTOR",
+     "type": "SEGM_DETECTOR",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-subpack",
+    "ver": "1.3.6",
+    "Node name for S&R": "UltralyticsDetectorProvider"
+   },
+   "widgets_values": [
+    "bbox/face_yolov9c.pt"
+   ],
+   "title": "Face detector"
+  },
+  {
+   "id": 12,
+   "type": "StringConcatenate",
+   "pos": [
+    1200,
+    1660
+   ],
+   "size": [
+    400,
+    220
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "string_a",
+     "type": "STRING",
+     "link": 12,
+     "widget": {
+      "name": "string_a"
+     }
+    },
+    {
+     "name": "string_b",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "string_b"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "StringConcatenate"
+   },
+   "widgets_values": [
+    "",
+    "detailed face, beautiful detailed eyes, detailed skin",
+    ", "
+   ],
+   "title": "Face prompt = base prompt + this"
+  },
+  {
+   "id": 13,
+   "type": "FaceDetailer",
+   "pos": [
+    1640,
+    1530
+   ],
+   "size": [
+    480,
+    1180
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 13
+    },
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 14
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 15
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 16
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 18
+    },
+    {
+     "name": "bbox_detector",
+     "type": "BBOX_DETECTOR",
+     "link": 19
+    },
+    {
+     "name": "wildcard",
+     "type": "STRING",
+     "link": 20,
+     "widget": {
+      "name": "wildcard"
+     }
+    },
+    {
+     "name": "sam_model_opt",
+     "type": "SAM_MODEL",
+     "link": 21,
+     "shape": 7
+    },
+    {
+     "name": "segm_detector_opt",
+     "type": "SEGM_DETECTOR",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      23
+     ]
+    },
+    {
+     "name": "cropped_refined",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "cropped_enhanced_alpha",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": null
+    },
+    {
+     "name": "detailer_pipe",
+     "type": "DETAILER_PIPE",
+     "links": null
+    },
+    {
+     "name": "cnet_images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-pack",
+    "ver": "9.5",
+    "Node name for S&R": "FaceDetailer"
+   },
+   "widgets_values": [
+    1024,
+    true,
+    1024,
+    0,
+    "fixed",
+    24,
+    4.5,
+    "er_sde",
+    "normal",
+    0.4,
+    5,
+    true,
+    true,
+    0.5,
+    10,
+    3.0,
+    "center-1",
+    0,
+    0.93,
+    0,
+    0.7,
+    "False",
+    10,
+    "",
+    1,
+    false,
+    20,
+    false,
+    false
+   ],
+   "title": "Face detailer"
+  },
+  {
+   "id": 14,
+   "type": "UltralyticsDetectorProvider",
+   "pos": [
+    2270,
+    1530
+   ],
+   "size": [
+    400,
+    90
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "BBOX_DETECTOR",
+     "type": "BBOX_DETECTOR",
+     "links": [
+      29
+     ]
+    },
+    {
+     "name": "SEGM_DETECTOR",
+     "type": "SEGM_DETECTOR",
+     "links": [
+      31
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-subpack",
+    "ver": "1.3.6",
+    "Node name for S&R": "UltralyticsDetectorProvider"
+   },
+   "widgets_values": [
+    "segm/Anzhc Eyes -seg-hd.pt"
+   ],
+   "title": "Eyes detector"
+  },
+  {
+   "id": 15,
+   "type": "StringConcatenate",
+   "pos": [
+    2270,
+    1660
+   ],
+   "size": [
+    400,
+    220
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "string_a",
+     "type": "STRING",
+     "link": 22,
+     "widget": {
+      "name": "string_a"
+     }
+    },
+    {
+     "name": "string_b",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "string_b"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      30
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "StringConcatenate"
+   },
+   "widgets_values": [
+    "",
+    "beautiful detailed eyes, detailed pupils, sharp eyelashes",
+    ", "
+   ],
+   "title": "Eyes prompt = base prompt + this"
+  },
+  {
+   "id": 16,
+   "type": "FaceDetailer",
+   "pos": [
+    2710,
+    1530
+   ],
+   "size": [
+    480,
+    1180
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 23
+    },
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 24
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 25
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 26
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 27
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 28
+    },
+    {
+     "name": "bbox_detector",
+     "type": "BBOX_DETECTOR",
+     "link": 29
+    },
+    {
+     "name": "wildcard",
+     "type": "STRING",
+     "link": 30,
+     "widget": {
+      "name": "wildcard"
+     }
+    },
+    {
+     "name": "sam_model_opt",
+     "type": "SAM_MODEL",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "segm_detector_opt",
+     "type": "SEGM_DETECTOR",
+     "link": 31,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      33
+     ]
+    },
+    {
+     "name": "cropped_refined",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "cropped_enhanced_alpha",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": null
+    },
+    {
+     "name": "detailer_pipe",
+     "type": "DETAILER_PIPE",
+     "links": null
+    },
+    {
+     "name": "cnet_images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-pack",
+    "ver": "9.5",
+    "Node name for S&R": "FaceDetailer"
+   },
+   "widgets_values": [
+    768,
+    true,
+    1024,
+    0,
+    "fixed",
+    24,
+    4.5,
+    "er_sde",
+    "normal",
+    0.35,
+    5,
+    true,
+    true,
+    0.4,
+    4,
+    2.0,
+    "center-1",
+    0,
+    0.93,
+    0,
+    0.7,
+    "False",
+    10,
+    "",
+    1,
+    false,
+    20,
+    false,
+    false
+   ],
+   "title": "Eyes detailer"
+  },
+  {
+   "id": 17,
+   "type": "UltralyticsDetectorProvider",
+   "pos": [
+    3340,
+    1530
+   ],
+   "size": [
+    400,
+    90
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "BBOX_DETECTOR",
+     "type": "BBOX_DETECTOR",
+     "links": [
+      39
+     ]
+    },
+    {
+     "name": "SEGM_DETECTOR",
+     "type": "SEGM_DETECTOR",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-subpack",
+    "ver": "1.3.6",
+    "Node name for S&R": "UltralyticsDetectorProvider"
+   },
+   "widgets_values": [
+    "bbox/hand_yolov9c.pt"
+   ],
+   "title": "Hands detector"
+  },
+  {
+   "id": 18,
+   "type": "StringConcatenate",
+   "pos": [
+    3340,
+    1660
+   ],
+   "size": [
+    400,
+    220
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "string_a",
+     "type": "STRING",
+     "link": 32,
+     "widget": {
+      "name": "string_a"
+     }
+    },
+    {
+     "name": "string_b",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "string_b"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      40
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "StringConcatenate"
+   },
+   "widgets_values": [
+    "",
+    "detailed hands, five fingers, perfect hands",
+    ", "
+   ],
+   "title": "Hands prompt = base prompt + this"
+  },
+  {
+   "id": 19,
+   "type": "FaceDetailer",
+   "pos": [
+    3780,
+    1530
+   ],
+   "size": [
+    480,
+    1180
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 33
+    },
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 34
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 35
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 36
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 37
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 38
+    },
+    {
+     "name": "bbox_detector",
+     "type": "BBOX_DETECTOR",
+     "link": 39
+    },
+    {
+     "name": "wildcard",
+     "type": "STRING",
+     "link": 40,
+     "widget": {
+      "name": "wildcard"
+     }
+    },
+    {
+     "name": "sam_model_opt",
+     "type": "SAM_MODEL",
+     "link": 41,
+     "shape": 7
+    },
+    {
+     "name": "segm_detector_opt",
+     "type": "SEGM_DETECTOR",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      42,
+      44,
+      45,
+      50,
+      70
+     ]
+    },
+    {
+     "name": "cropped_refined",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "cropped_enhanced_alpha",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": null
+    },
+    {
+     "name": "detailer_pipe",
+     "type": "DETAILER_PIPE",
+     "links": null
+    },
+    {
+     "name": "cnet_images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-impact-pack",
+    "ver": "9.5",
+    "Node name for S&R": "FaceDetailer"
+   },
+   "widgets_values": [
+    1024,
+    true,
+    1024,
+    0,
+    "fixed",
+    24,
+    4.5,
+    "er_sde",
+    "normal",
+    0.4,
+    5,
+    true,
+    true,
+    0.5,
+    10,
+    3.0,
+    "center-1",
+    0,
+    0.93,
+    0,
+    0.7,
+    "False",
+    10,
+    "",
+    1,
+    false,
+    20,
+    false,
+    false
+   ],
+   "title": "Hands detailer"
+  },
+  {
+   "id": 20,
+   "type": "SaveImage",
+   "pos": [
+    4410,
+    1530
+   ],
+   "size": [
+    520,
+    640
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 42
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "HaDeS/result"
+   ],
+   "title": "Save result (base + whatever detailers ran)"
+  },
+  {
+   "id": 21,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    4970,
+    1530
+   ],
+   "size": [
+    520,
+    640
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 43,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 44,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "comparer_mode": "Slide",
+    "Node name for S&R": "Image Comparer (rgthree)"
+   },
+   "widgets_values": [
+    []
+   ],
+   "title": "Before / after: base vs detailed"
+  },
+  {
+   "id": 22,
+   "type": "GetImageSize",
+   "pos": [
+    30,
+    2950
+   ],
+   "size": [
+    240,
+    110
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 45
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "links": [
+      46
+     ]
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "links": [
+      47
+     ]
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "links": [
+      48
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.28.0",
+    "Node name for S&R": "GetImageSize"
+   }
+  },
+  {
+   "id": 23,
+   "type": "EmptyImage",
+   "pos": [
+    30,
+    3100
+   ],
+   "size": [
+    240,
+    160
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 46
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 47
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": 48
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      49
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.28.0",
+    "Node name for S&R": "EmptyImage"
+   },
+   "widgets_values": [
+    512,
+    512,
+    1,
+    0
+   ],
+   "widgets_values_named": {
+    "width": 512,
+    "height": 512,
+    "batch_size": 1,
+    "color": 0
+   }
+  },
+  {
+   "id": 24,
+   "type": "ImageToMask",
+   "pos": [
+    30,
+    3300
+   ],
+   "size": [
+    240,
+    80
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 49
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      51
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.28.0",
+    "Node name for S&R": "ImageToMask"
+   },
+   "widgets_values": [
+    "red"
+   ],
+   "widgets_values_named": {
+    "channel": "red"
+   }
+  },
+  {
+   "id": 25,
+   "type": "JoinImageWithAlpha",
+   "pos": [
+    30,
+    3420
+   ],
+   "size": [
+    240,
+    70
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 50
+    },
+    {
+     "localized_name": "alpha",
+     "name": "alpha",
+     "type": "MASK",
+     "link": 51
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      52
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.27.0",
+    "Node name for S&R": "JoinImageWithAlpha"
+   },
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 26,
+   "type": "ResizeImageMaskNode",
+   "pos": [
+    310,
+    2950
+   ],
+   "size": [
+    320,
+    150
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "input",
+     "name": "input",
+     "type": "IMAGE,MASK",
+     "link": 52
+    },
+    {
+     "localized_name": "multiplier",
+     "name": "resize_type.multiplier",
+     "type": "FLOAT",
+     "widget": {
+      "name": "resize_type.multiplier"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "resized",
+     "name": "resized",
+     "type": "IMAGE",
+     "links": [
+      53
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.27.0",
+    "Node name for S&R": "ResizeImageMaskNode"
+   },
+   "widgets_values": [
+    "scale by multiplier",
+    2,
+    "lanczos"
+   ],
+   "widgets_values_named": {
+    "resize_type": "scale by multiplier",
+    "resize_type.multiplier": 2,
+    "scale_method": "lanczos"
+   },
+   "color": "#223",
+   "bgcolor": "#335",
+   "title": "Upscale x2 (edit multiplier)"
+  },
+  {
+   "id": 27,
+   "type": "ResizeImageMaskNode",
+   "pos": [
+    310,
+    3140
+   ],
+   "size": [
+    320,
+    150
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "input",
+     "name": "input",
+     "type": "IMAGE,MASK",
+     "link": 53
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "resized",
+     "name": "resized",
+     "type": "IMAGE",
+     "links": [
+      54
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.1",
+    "Node name for S&R": "ResizeImageMaskNode"
+   },
+   "widgets_values": [
+    "scale to multiple",
+    16,
+    "lanczos"
+   ],
+   "widgets_values_named": {
+    "resize_type": "scale to multiple",
+    "resize_type.multiple": 16,
+    "scale_method": "lanczos"
+   },
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 28,
+   "type": "RebatchImages",
+   "pos": [
+    310,
+    3330
+   ],
+   "size": [
+    240,
+    80
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 54
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "shape": 6,
+     "type": "IMAGE",
+     "links": [
+      55
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.31.1",
+    "Node name for S&R": "RebatchImages"
+   },
+   "widgets_values": [
+    1
+   ],
+   "widgets_values_named": {
+    "batch_size": 1
+   },
+   "color": "#323",
+   "bgcolor": "#535"
+  },
+  {
+   "id": 29,
+   "type": "SeedVR2Preprocess",
+   "pos": [
+    310,
+    3450
+   ],
+   "size": [
+    260,
+    60
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "resized_images",
+     "name": "resized_images",
+     "type": "IMAGE",
+     "link": 55
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      56,
+      67
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.27.0",
+    "Node name for S&R": "SeedVR2Preprocess"
+   },
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 30,
+   "type": "VAELoader",
+   "pos": [
+    670,
+    2950
+   ],
+   "size": [
+    320,
+    80
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 4,
+   "inputs": [
+    {
+     "label": "Paired VAE Name",
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      57,
+      65
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.27.0",
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "ema_vae_fp16.safetensors",
+      "url": "https://huggingface.co/numz/SeedVR2_comfyUI/resolve/main/ema_vae_fp16.safetensors",
+      "directory": "SEEDVR2"
+     }
+    ]
+   },
+   "widgets_values": [
+    "ema_vae_fp16.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "ema_vae_fp16.safetensors"
+   },
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 31,
+   "type": "VAEEncodeTiled",
+   "pos": [
+    670,
+    3220
+   ],
+   "size": [
+    300,
+    160
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "pixels",
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 56
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 57
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      59,
+      63
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.31.1",
+    "Node name for S&R": "VAEEncodeTiled"
+   },
+   "widgets_values": [
+    512,
+    64,
+    64,
+    8
+   ],
+   "widgets_values_named": {
+    "tile_size": 512,
+    "overlap": 64,
+    "temporal_size": 64,
+    "temporal_overlap": 8
+   }
+  },
+  {
+   "id": 32,
+   "type": "UNETLoader",
+   "pos": [
+    670,
+    3070
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 4,
+   "showAdvanced": false,
+   "inputs": [
+    {
+     "label": "SeedVR2 Model Name",
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      58,
+      60
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.27.0",
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "seedvr2_3b_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "seedvr2_3b_int8_convrot.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "seedvr2_3b_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   },
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 33,
+   "type": "SeedVR2Conditioning",
+   "pos": [
+    670,
+    3420
+   ],
+   "size": [
+    280,
+    70
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 58
+    },
+    {
+     "label": "latent",
+     "localized_name": "latent",
+     "name": "vae_conditioning",
+     "type": "LATENT",
+     "link": 59
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      61
+     ]
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      62
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.27.0",
+    "Node name for S&R": "SeedVR2Conditioning"
+   },
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 34,
+   "type": "KSampler",
+   "pos": [
+    1070,
+    2950
+   ],
+   "size": [
+    320,
+    280
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 60
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 61
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 62
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 63
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      64
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.31.1",
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    377420834686329,
+    "randomize",
+    1,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "widgets_values_named": {
+    "seed": 377420834686329,
+    "control_after_generate": "randomize",
+    "steps": 1,
+    "cfg": 1,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1
+   },
+   "color": "#432",
+   "bgcolor": "#653",
+   "shape": 1
+  },
+  {
+   "id": 35,
+   "type": "VAEDecodeTiled",
+   "pos": [
+    1070,
+    3270
+   ],
+   "size": [
+    300,
+    160
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 4,
+   "showAdvanced": false,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 64
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 65
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      66
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.27.0",
+    "Node name for S&R": "VAEDecodeTiled"
+   },
+   "widgets_values": [
+    512,
+    128,
+    4096,
+    8
+   ],
+   "widgets_values_named": {
+    "tile_size": 512,
+    "overlap": 128,
+    "temporal_size": 4096,
+    "temporal_overlap": 8
+   }
+  },
+  {
+   "id": 36,
+   "type": "SeedVR2PostProcessing",
+   "pos": [
+    1070,
+    3470
+   ],
+   "size": [
+    300,
+    110
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 66
+    },
+    {
+     "localized_name": "original_resized_images",
+     "name": "original_resized_images",
+     "type": "IMAGE",
+     "link": 67
+    },
+    {
+     "label": "Color Match Method",
+     "localized_name": "color_correction_method",
+     "name": "color_correction_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "color_correction_method"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      68
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.27.0",
+    "Node name for S&R": "SeedVR2PostProcessing"
+   },
+   "widgets_values": [
+    "lab"
+   ],
+   "widgets_values_named": {
+    "color_correction_method": "lab"
+   },
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 37,
+   "type": "RebatchImages",
+   "pos": [
+    1070,
+    3620
+   ],
+   "size": [
+    240,
+    80
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 68
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "shape": 6,
+     "type": "IMAGE",
+     "links": [
+      69,
+      71
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.31.1",
+    "Node name for S&R": "RebatchImages"
+   },
+   "widgets_values": [
+    4096
+   ],
+   "widgets_values_named": {
+    "batch_size": 4096
+   },
+   "color": "#323",
+   "bgcolor": "#535"
+  },
+  {
+   "id": 38,
+   "type": "SaveImage",
+   "pos": [
+    1430,
+    2950
+   ],
+   "size": [
+    520,
+    640
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 69
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "HaDeS/seedvr2"
+   ],
+   "title": "Save SeedVR2 upscale"
+  },
+  {
+   "id": 39,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    1990,
+    2950
+   ],
+   "size": [
+    520,
+    640
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 70,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 71,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "comparer_mode": "Slide",
+    "Node name for S&R": "Image Comparer (rgthree)"
+   },
+   "widgets_values": [
+    []
+   ],
+   "title": "Before / after: detailed vs SeedVR2"
+  },
+  {
+   "id": 40,
+   "type": "LoadImage",
+   "pos": [
+    2660,
+    2950
+   ],
+   "size": [
+    420,
+    540
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 4,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      72,
+      86
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      73
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "Inpaint: load image (right-click > Open in MaskEditor)"
+  },
+  {
+   "id": 41,
+   "type": "InpaintCropImproved",
+   "pos": [
+    3120,
+    2950
+   ],
+   "size": [
+    380,
+    800
+   ],
+   "flags": {},
+   "order": 40,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 72
+    },
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "shape": 7,
+     "type": "MASK",
+     "link": 73
+    },
+    {
+     "localized_name": "optional_context_mask",
+     "name": "optional_context_mask",
+     "shape": 7,
+     "type": "MASK",
+     "link": null
+    },
+    {
+     "localized_name": "context_from_mask_extend_factor",
+     "name": "context_from_mask_extend_factor",
+     "type": "FLOAT",
+     "widget": {
+      "name": "context_from_mask_extend_factor"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "stitcher",
+     "name": "stitcher",
+     "type": "STITCHER",
+     "links": [
+      83
+     ]
+    },
+    {
+     "localized_name": "cropped_image",
+     "name": "cropped_image",
+     "type": "IMAGE",
+     "links": [
+      74
+     ]
+    },
+    {
+     "localized_name": "cropped_mask",
+     "name": "cropped_mask",
+     "type": "MASK",
+     "links": [
+      77
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-inpaint-cropandstitch",
+    "ver": "2dfaf6c9689f16315a428ce3df06983b22a163c0",
+    "Node name for S&R": "InpaintCropImproved"
+   },
+   "widgets_values": [
+    "lanczos",
+    "lanczos",
+    false,
+    "ensure minimum and maximum resolution",
+    1024,
+    1024,
+    2048,
+    2048,
+    true,
+    32,
+    false,
+    64,
+    0.1,
+    false,
+    1,
+    1,
+    1,
+    1,
+    1.5,
+    true,
+    1024,
+    1024,
+    "32",
+    "gpu (much faster)"
+   ],
+   "widgets_values_named": {
+    "downscale_algorithm": "lanczos",
+    "upscale_algorithm": "lanczos",
+    "preresize": false,
+    "preresize_mode": "ensure minimum and maximum resolution",
+    "preresize_min_width": 1024,
+    "preresize_min_height": 1024,
+    "preresize_max_width": 2048,
+    "preresize_max_height": 2048,
+    "mask_fill_holes": true,
+    "mask_expand_pixels": 32,
+    "mask_invert": false,
+    "mask_blend_pixels": 64,
+    "mask_hipass_filter": 0.1,
+    "extend_for_outpainting": false,
+    "extend_up_factor": 1,
+    "extend_down_factor": 1,
+    "extend_left_factor": 1,
+    "extend_right_factor": 1,
+    "context_from_mask_extend_factor": 1.5,
+    "output_resize_to_target_size": true,
+    "output_target_width": 1024,
+    "output_target_height": 1024,
+    "output_padding": "32",
+    "device_mode": "gpu (much faster)"
+   },
+   "color": "#223",
+   "bgcolor": "#335",
+   "title": "Inpaint: crop around mask"
+  },
+  {
+   "id": 42,
+   "type": "InpaintStitchImproved",
+   "pos": [
+    3540,
+    3650
+   ],
+   "size": [
+    280,
+    90
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "stitcher",
+     "name": "stitcher",
+     "type": "STITCHER",
+     "link": 83
+    },
+    {
+     "localized_name": "inpainted_image",
+     "name": "inpainted_image",
+     "type": "IMAGE",
+     "link": 84
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      85,
+      87
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-inpaint-cropandstitch",
+    "ver": "2dfaf6c9689f16315a428ce3df06983b22a163c0",
+    "Node name for S&R": "InpaintStitchImproved"
+   },
+   "color": "#223",
+   "bgcolor": "#335",
+   "title": "Inpaint: stitch back"
+  },
+  {
+   "id": 43,
+   "type": "VAEEncode",
+   "pos": [
+    3540,
+    2950
+   ],
+   "size": [
+    260,
+    70
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 74
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 75
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      76
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "VAEEncode"
+   },
+   "widgets_values": null
+  },
+  {
+   "id": 44,
+   "type": "SetLatentNoiseMask",
+   "pos": [
+    3540,
+    3060
+   ],
+   "size": [
+    260,
+    70
+   ],
+   "flags": {},
+   "order": 43,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 76
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 77
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      81
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "SetLatentNoiseMask"
+   },
+   "widgets_values": null,
+   "title": "Inpaint: only regenerate the mask"
+  },
+  {
+   "id": 45,
+   "type": "HaDeSAnimaKSampler",
+   "pos": [
+    3540,
+    3170
+   ],
+   "size": [
+    420,
+    440
+   ],
+   "flags": {},
+   "order": 44,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 78
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 79
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 80
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 81
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 82,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": null
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      84
+     ]
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "hades-anima-suite",
+    "ver": "0.4.7",
+    "Node name for S&R": "HaDeSAnimaKSampler"
+   },
+   "widgets_values": [
+    "Manual",
+    0,
+    "randomize",
+    30,
+    4.5,
+    "er_sde",
+    "normal",
+    0.6,
+    0.0
+   ],
+   "title": "Inpaint: sampler (denoise 0.6)"
+  },
+  {
+   "id": 46,
+   "type": "SaveImage",
+   "pos": [
+    4000,
+    2950
+   ],
+   "size": [
+    520,
+    640
+   ],
+   "flags": {},
+   "order": 45,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 85
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "HaDeS/inpaint"
+   ],
+   "title": "Save inpaint"
+  },
+  {
+   "id": 47,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    4560,
+    2950
+   ],
+   "size": [
+    520,
+    640
+   ],
+   "flags": {},
+   "order": 46,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 86,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 87,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "comparer_mode": "Slide",
+    "Node name for S&R": "Image Comparer (rgthree)"
+   },
+   "widgets_values": [
+    []
+   ],
+   "title": "Before / after: inpaint"
+  },
+  {
+   "id": 48,
+   "type": "LoadImage",
+   "pos": [
+    5230,
+    2950
+   ],
+   "size": [
+    420,
+    540
+   ],
+   "flags": {},
+   "order": 47,
+   "mode": 4,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      88,
+      103
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "Outpaint: load image"
+  },
+  {
+   "id": 49,
+   "type": "InpaintCropImproved",
+   "pos": [
+    5690,
+    2950
+   ],
+   "size": [
+    380,
+    800
+   ],
+   "flags": {},
+   "order": 48,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 89
+    },
+    {
+     "localized_name": "mask",
+     "name": "mask",
+     "shape": 7,
+     "type": "MASK",
+     "link": 90
+    },
+    {
+     "localized_name": "optional_context_mask",
+     "name": "optional_context_mask",
+     "shape": 7,
+     "type": "MASK",
+     "link": null
+    },
+    {
+     "localized_name": "context_from_mask_extend_factor",
+     "name": "context_from_mask_extend_factor",
+     "type": "FLOAT",
+     "widget": {
+      "name": "context_from_mask_extend_factor"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "stitcher",
+     "name": "stitcher",
+     "type": "STITCHER",
+     "links": [
+      100
+     ]
+    },
+    {
+     "localized_name": "cropped_image",
+     "name": "cropped_image",
+     "type": "IMAGE",
+     "links": [
+      91
+     ]
+    },
+    {
+     "localized_name": "cropped_mask",
+     "name": "cropped_mask",
+     "type": "MASK",
+     "links": [
+      94
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-inpaint-cropandstitch",
+    "ver": "2dfaf6c9689f16315a428ce3df06983b22a163c0",
+    "Node name for S&R": "InpaintCropImproved"
+   },
+   "widgets_values": [
+    "lanczos",
+    "lanczos",
+    false,
+    "ensure minimum and maximum resolution",
+    1024,
+    1024,
+    2048,
+    2048,
+    true,
+    32,
+    false,
+    64,
+    0.1,
+    false,
+    1,
+    1,
+    1,
+    1,
+    1.5,
+    true,
+    1024,
+    1024,
+    "32",
+    "gpu (much faster)"
+   ],
+   "widgets_values_named": {
+    "downscale_algorithm": "lanczos",
+    "upscale_algorithm": "lanczos",
+    "preresize": false,
+    "preresize_mode": "ensure minimum and maximum resolution",
+    "preresize_min_width": 1024,
+    "preresize_min_height": 1024,
+    "preresize_max_width": 2048,
+    "preresize_max_height": 2048,
+    "mask_fill_holes": true,
+    "mask_expand_pixels": 32,
+    "mask_invert": false,
+    "mask_blend_pixels": 64,
+    "mask_hipass_filter": 0.1,
+    "extend_for_outpainting": false,
+    "extend_up_factor": 1,
+    "extend_down_factor": 1,
+    "extend_left_factor": 1,
+    "extend_right_factor": 1,
+    "context_from_mask_extend_factor": 1.5,
+    "output_resize_to_target_size": true,
+    "output_target_width": 1024,
+    "output_target_height": 1024,
+    "output_padding": "32",
+    "device_mode": "gpu (much faster)"
+   },
+   "color": "#223",
+   "bgcolor": "#335",
+   "title": "Outpaint: crop around mask"
+  },
+  {
+   "id": 50,
+   "type": "InpaintStitchImproved",
+   "pos": [
+    6110,
+    3650
+   ],
+   "size": [
+    280,
+    90
+   ],
+   "flags": {},
+   "order": 49,
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "stitcher",
+     "name": "stitcher",
+     "type": "STITCHER",
+     "link": 100
+    },
+    {
+     "localized_name": "inpainted_image",
+     "name": "inpainted_image",
+     "type": "IMAGE",
+     "link": 101
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      102,
+      104
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-inpaint-cropandstitch",
+    "ver": "2dfaf6c9689f16315a428ce3df06983b22a163c0",
+    "Node name for S&R": "InpaintStitchImproved"
+   },
+   "color": "#223",
+   "bgcolor": "#335",
+   "title": "Outpaint: stitch back"
+  },
+  {
+   "id": 51,
+   "type": "VAEEncode",
+   "pos": [
+    6110,
+    2950
+   ],
+   "size": [
+    260,
+    70
+   ],
+   "flags": {},
+   "order": 50,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 91
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 92
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      93
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "VAEEncode"
+   },
+   "widgets_values": null
+  },
+  {
+   "id": 52,
+   "type": "SetLatentNoiseMask",
+   "pos": [
+    6110,
+    3060
+   ],
+   "size": [
+    260,
+    70
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 93
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 94
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      98
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "SetLatentNoiseMask"
+   },
+   "widgets_values": null,
+   "title": "Outpaint: only regenerate the mask"
+  },
+  {
+   "id": 53,
+   "type": "HaDeSAnimaKSampler",
+   "pos": [
+    6110,
+    3170
+   ],
+   "size": [
+    420,
+    440
+   ],
+   "flags": {},
+   "order": 52,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 95
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 96
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 97
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 98
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 99,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": null
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      101
+     ]
+    },
+    {
+     "name": "info",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "hades-anima-suite",
+    "ver": "0.4.7",
+    "Node name for S&R": "HaDeSAnimaKSampler"
+   },
+   "widgets_values": [
+    "Manual",
+    0,
+    "randomize",
+    30,
+    4.5,
+    "er_sde",
+    "normal",
+    1.0,
+    0.0
+   ],
+   "title": "Outpaint: sampler (denoise 1.0)"
+  },
+  {
+   "id": 54,
+   "type": "SaveImage",
+   "pos": [
+    6570,
+    2950
+   ],
+   "size": [
+    520,
+    640
+   ],
+   "flags": {},
+   "order": 53,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 102
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "HaDeS/outpaint"
+   ],
+   "title": "Save outpaint"
+  },
+  {
+   "id": 55,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    7130,
+    2950
+   ],
+   "size": [
+    520,
+    640
+   ],
+   "flags": {},
+   "order": 54,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 103,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 104,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "comparer_mode": "Slide",
+    "Node name for S&R": "Image Comparer (rgthree)"
+   },
+   "widgets_values": [
+    []
+   ],
+   "title": "Before / after: outpaint"
+  },
+  {
+   "id": 56,
+   "type": "ImagePadForOutpaint",
+   "pos": [
+    5230,
+    3530
+   ],
+   "size": [
+    320,
+    250
+   ],
+   "flags": {},
+   "order": 55,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 88
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      89
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      90
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "ImagePadForOutpaint"
+   },
+   "widgets_values": [
+    0,
+    0,
+    256,
+    0,
+    40
+   ],
+   "title": "Outpaint: extend canvas (px per side)"
+  },
+  {
+   "id": 57,
+   "type": "Fast Groups Bypasser (rgthree)",
+   "pos": [
+    30,
+    70
+   ],
+   "size": [
+    420,
+    420
+   ],
+   "flags": {},
+   "order": 56,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "OPT_CONNECTION",
+     "type": "*",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "matchColors": "",
+    "matchTitle": "^STAGE",
+    "showNav": true,
+    "showAllGraphs": true,
+    "sort": "alphanumeric",
+    "customSortAlphabet": "",
+    "toggleRestriction": "default",
+    "Node name for S&R": "Fast Groups Bypasser (rgthree)"
+   },
+   "widgets_values": null,
+   "title": "CONTROL CENTER - toggle stages"
+  },
+  {
+   "id": 58,
+   "type": "Note",
+   "pos": [
+    30,
+    530
+   ],
+   "size": [
+    420,
+    760
+   ],
+   "flags": {},
+   "order": 57,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "HOW TO USE\n1. Write the prompt in Prompt Studio. Set size/batch on Canvas.\n2. Toggle stages in the Control Center (only groups named STAGE...).\n3. Queue. The run PAUSES at 'CONFIRM base image': click the image you want, then Progress.\n   Not happy? Cancel and queue again (seed is randomize).\n4. Detailers (face > eyes > hands) reuse your base prompt + a short detail suffix.\n   Edit the suffix in each '... prompt = base prompt + this' node.\n5. SeedVR2 upscales the detailed result x2 (off by default - slow).\n\nINPAINT / OUTPAINT (STAGE 6/7)\n- Turn STAGE 1-5 OFF first (otherwise txt2img runs too).\n- Load an image. Inpaint: right-click the Load Image node > Open in MaskEditor, paint, save.\n- Outpaint: set pixels per side on 'extend canvas'. Same prompt is used.\n\nLORAS\n- LoRA A = pass 1 + prompt + detailers + inpaint.  LoRA B = pass 2 (refine) only.\n- Bypass a LoRA node (Ctrl+B) to run without it. Bold v1 at -2.0 = thinner lines.\n\nMODELS (auto-downloaded by setup_anima.sh)\nface_yolov9c / hand_yolov9c (bbox), Anzhc Eyes -seg-hd (segm), sam_vit_b."
+   ],
+   "title": "READ ME"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   4,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   2,
+   0,
+   4,
+   1,
+   "CLIP"
+  ],
+  [
+   3,
+   1,
+   0,
+   5,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   4,
+   1,
+   7,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   4,
+   0,
+   9,
+   0,
+   "MODEL"
+  ],
+  [
+   6,
+   5,
+   0,
+   9,
+   4,
+   "MODEL"
+  ],
+  [
+   7,
+   7,
+   0,
+   9,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   7,
+   1,
+   9,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   8,
+   0,
+   9,
+   3,
+   "LATENT"
+  ],
+  [
+   10,
+   3,
+   0,
+   9,
+   5,
+   "VAE"
+  ],
+  [
+   11,
+   9,
+   2,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   12,
+   7,
+   2,
+   12,
+   0,
+   "STRING"
+  ],
+  [
+   13,
+   10,
+   0,
+   13,
+   0,
+   "IMAGE"
+  ],
+  [
+   14,
+   4,
+   0,
+   13,
+   1,
+   "MODEL"
+  ],
+  [
+   15,
+   4,
+   1,
+   13,
+   2,
+   "CLIP"
+  ],
+  [
+   16,
+   3,
+   0,
+   13,
+   3,
+   "VAE"
+  ],
+  [
+   17,
+   7,
+   0,
+   13,
+   4,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   7,
+   1,
+   13,
+   5,
+   "CONDITIONING"
+  ],
+  [
+   19,
+   11,
+   0,
+   13,
+   6,
+   "BBOX_DETECTOR"
+  ],
+  [
+   20,
+   12,
+   0,
+   13,
+   7,
+   "STRING"
+  ],
+  [
+   21,
+   6,
+   0,
+   13,
+   8,
+   "SAM_MODEL"
+  ],
+  [
+   22,
+   7,
+   2,
+   15,
+   0,
+   "STRING"
+  ],
+  [
+   23,
+   13,
+   0,
+   16,
+   0,
+   "IMAGE"
+  ],
+  [
+   24,
+   4,
+   0,
+   16,
+   1,
+   "MODEL"
+  ],
+  [
+   25,
+   4,
+   1,
+   16,
+   2,
+   "CLIP"
+  ],
+  [
+   26,
+   3,
+   0,
+   16,
+   3,
+   "VAE"
+  ],
+  [
+   27,
+   7,
+   0,
+   16,
+   4,
+   "CONDITIONING"
+  ],
+  [
+   28,
+   7,
+   1,
+   16,
+   5,
+   "CONDITIONING"
+  ],
+  [
+   29,
+   14,
+   0,
+   16,
+   6,
+   "BBOX_DETECTOR"
+  ],
+  [
+   30,
+   15,
+   0,
+   16,
+   7,
+   "STRING"
+  ],
+  [
+   31,
+   14,
+   1,
+   16,
+   9,
+   "SEGM_DETECTOR"
+  ],
+  [
+   32,
+   7,
+   2,
+   18,
+   0,
+   "STRING"
+  ],
+  [
+   33,
+   16,
+   0,
+   19,
+   0,
+   "IMAGE"
+  ],
+  [
+   34,
+   4,
+   0,
+   19,
+   1,
+   "MODEL"
+  ],
+  [
+   35,
+   4,
+   1,
+   19,
+   2,
+   "CLIP"
+  ],
+  [
+   36,
+   3,
+   0,
+   19,
+   3,
+   "VAE"
+  ],
+  [
+   37,
+   7,
+   0,
+   19,
+   4,
+   "CONDITIONING"
+  ],
+  [
+   38,
+   7,
+   1,
+   19,
+   5,
+   "CONDITIONING"
+  ],
+  [
+   39,
+   17,
+   0,
+   19,
+   6,
+   "BBOX_DETECTOR"
+  ],
+  [
+   40,
+   18,
+   0,
+   19,
+   7,
+   "STRING"
+  ],
+  [
+   41,
+   6,
+   0,
+   19,
+   8,
+   "SAM_MODEL"
+  ],
+  [
+   42,
+   19,
+   0,
+   20,
+   0,
+   "IMAGE"
+  ],
+  [
+   43,
+   10,
+   0,
+   21,
+   0,
+   "IMAGE"
+  ],
+  [
+   44,
+   19,
+   0,
+   21,
+   1,
+   "IMAGE"
+  ],
+  [
+   45,
+   19,
+   0,
+   22,
+   0,
+   "IMAGE"
+  ],
+  [
+   46,
+   22,
+   0,
+   23,
+   0,
+   "INT"
+  ],
+  [
+   47,
+   22,
+   1,
+   23,
+   1,
+   "INT"
+  ],
+  [
+   48,
+   22,
+   2,
+   23,
+   2,
+   "INT"
+  ],
+  [
+   49,
+   23,
+   0,
+   24,
+   0,
+   "IMAGE"
+  ],
+  [
+   50,
+   19,
+   0,
+   25,
+   0,
+   "IMAGE"
+  ],
+  [
+   51,
+   24,
+   0,
+   25,
+   1,
+   "MASK"
+  ],
+  [
+   52,
+   25,
+   0,
+   26,
+   0,
+   "IMAGE"
+  ],
+  [
+   53,
+   26,
+   0,
+   27,
+   0,
+   "IMAGE"
+  ],
+  [
+   54,
+   27,
+   0,
+   28,
+   0,
+   "IMAGE"
+  ],
+  [
+   55,
+   28,
+   0,
+   29,
+   0,
+   "IMAGE"
+  ],
+  [
+   56,
+   29,
+   0,
+   31,
+   0,
+   "IMAGE"
+  ],
+  [
+   57,
+   30,
+   0,
+   31,
+   1,
+   "VAE"
+  ],
+  [
+   58,
+   32,
+   0,
+   33,
+   0,
+   "MODEL"
+  ],
+  [
+   59,
+   31,
+   0,
+   33,
+   1,
+   "LATENT"
+  ],
+  [
+   60,
+   32,
+   0,
+   34,
+   0,
+   "MODEL"
+  ],
+  [
+   61,
+   33,
+   0,
+   34,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   62,
+   33,
+   1,
+   34,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   63,
+   31,
+   0,
+   34,
+   3,
+   "LATENT"
+  ],
+  [
+   64,
+   34,
+   0,
+   35,
+   0,
+   "LATENT"
+  ],
+  [
+   65,
+   30,
+   0,
+   35,
+   1,
+   "VAE"
+  ],
+  [
+   66,
+   35,
+   0,
+   36,
+   0,
+   "IMAGE"
+  ],
+  [
+   67,
+   29,
+   0,
+   36,
+   1,
+   "IMAGE"
+  ],
+  [
+   68,
+   36,
+   0,
+   37,
+   0,
+   "IMAGE"
+  ],
+  [
+   69,
+   37,
+   0,
+   38,
+   0,
+   "IMAGE"
+  ],
+  [
+   70,
+   19,
+   0,
+   39,
+   0,
+   "IMAGE"
+  ],
+  [
+   71,
+   37,
+   0,
+   39,
+   1,
+   "IMAGE"
+  ],
+  [
+   72,
+   40,
+   0,
+   41,
+   0,
+   "IMAGE"
+  ],
+  [
+   73,
+   40,
+   1,
+   41,
+   1,
+   "MASK"
+  ],
+  [
+   74,
+   41,
+   1,
+   43,
+   0,
+   "IMAGE"
+  ],
+  [
+   75,
+   3,
+   0,
+   43,
+   1,
+   "VAE"
+  ],
+  [
+   76,
+   43,
+   0,
+   44,
+   0,
+   "LATENT"
+  ],
+  [
+   77,
+   41,
+   2,
+   44,
+   1,
+   "MASK"
+  ],
+  [
+   78,
+   4,
+   0,
+   45,
+   0,
+   "MODEL"
+  ],
+  [
+   79,
+   7,
+   0,
+   45,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   80,
+   7,
+   1,
+   45,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   81,
+   44,
+   0,
+   45,
+   3,
+   "LATENT"
+  ],
+  [
+   82,
+   3,
+   0,
+   45,
+   4,
+   "VAE"
+  ],
+  [
+   83,
+   41,
+   0,
+   42,
+   0,
+   "STITCHER"
+  ],
+  [
+   84,
+   45,
+   1,
+   42,
+   1,
+   "IMAGE"
+  ],
+  [
+   85,
+   42,
+   0,
+   46,
+   0,
+   "IMAGE"
+  ],
+  [
+   86,
+   40,
+   0,
+   47,
+   0,
+   "IMAGE"
+  ],
+  [
+   87,
+   42,
+   0,
+   47,
+   1,
+   "IMAGE"
+  ],
+  [
+   88,
+   48,
+   0,
+   56,
+   0,
+   "IMAGE"
+  ],
+  [
+   89,
+   56,
+   0,
+   49,
+   0,
+   "IMAGE"
+  ],
+  [
+   90,
+   56,
+   1,
+   49,
+   1,
+   "MASK"
+  ],
+  [
+   91,
+   49,
+   1,
+   51,
+   0,
+   "IMAGE"
+  ],
+  [
+   92,
+   3,
+   0,
+   51,
+   1,
+   "VAE"
+  ],
+  [
+   93,
+   51,
+   0,
+   52,
+   0,
+   "LATENT"
+  ],
+  [
+   94,
+   49,
+   2,
+   52,
+   1,
+   "MASK"
+  ],
+  [
+   95,
+   4,
+   0,
+   53,
+   0,
+   "MODEL"
+  ],
+  [
+   96,
+   7,
+   0,
+   53,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   97,
+   7,
+   1,
+   53,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   98,
+   52,
+   0,
+   53,
+   3,
+   "LATENT"
+  ],
+  [
+   99,
+   3,
+   0,
+   53,
+   4,
+   "VAE"
+  ],
+  [
+   100,
+   49,
+   0,
+   50,
+   0,
+   "STITCHER"
+  ],
+  [
+   101,
+   53,
+   1,
+   50,
+   1,
+   "IMAGE"
+  ],
+  [
+   102,
+   50,
+   0,
+   54,
+   0,
+   "IMAGE"
+  ],
+  [
+   103,
+   48,
+   0,
+   55,
+   0,
+   "IMAGE"
+  ],
+  [
+   104,
+   50,
+   0,
+   55,
+   1,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Control center",
+   "bounding": [
+    0,
+    0,
+    480,
+    1320
+   ],
+   "color": "#444",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Loaders (always on)",
+   "bounding": [
+    570,
+    0,
+    920,
+    970
+   ],
+   "color": "#444",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Prompt + canvas (always on)",
+   "bounding": [
+    1580,
+    0,
+    600,
+    1070
+   ],
+   "color": "#444",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "STAGE 1 - Base image + confirm",
+   "bounding": [
+    0,
+    1460,
+    1080,
+    820
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "STAGE 2 - Face detail",
+   "bounding": [
+    1170,
+    1460,
+    980,
+    1280
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "STAGE 3 - Eyes detail",
+   "bounding": [
+    2240,
+    1460,
+    980,
+    1280
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 7,
+   "title": "STAGE 4 - Hands detail",
+   "bounding": [
+    3310,
+    1460,
+    980,
+    1280
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 8,
+   "title": "Result (always on)",
+   "bounding": [
+    4380,
+    1460,
+    1140,
+    740
+   ],
+   "color": "#444",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 9,
+   "title": "STAGE 5 - SeedVR2 upscale x2",
+   "bounding": [
+    0,
+    2880,
+    2540,
+    850
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 10,
+   "title": "STAGE 6 - Inpaint (load image + mask)",
+   "bounding": [
+    2630,
+    2880,
+    2480,
+    900
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 11,
+   "title": "STAGE 7 - Outpaint (extend canvas)",
+   "bounding": [
+    5200,
+    2880,
+    2480,
+    930
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "frontendVersion": "1.59.6",
+  "ds": {
+   "scale": 0.35,
+   "offset": [
+    100,
+    100
+   ]
+  }
+ },
+ "version": 0.4
+}

@@ -50,7 +50,8 @@ API_OPTS=(--fail --connect-timeout 15 --max-time 45 --retry 2 --retry-delay 3)
 # Vast env changes: workflow_english_animatools.json (the main workflow — LoraManager
 # swapped for Anima-Tools; prompt tooling replaced by Anima-Tools pickers) and
 # workflow_english_xyplot.json (A1111-style XY parameter grid via Easy-Use, on the same
-# MiaoMiao/Anima base). workflow_english.json (Aaalice + LoraManager + A-panel) is kept in
+# MiaoMiao/Anima base) and workflow_english_hades.json (HaDeS-Anima-Suite core + confirm gate,
+# face/eyes/hands detailers, SeedVR2, inpaint/outpaint, one-panel stage toggles). workflow_english.json (Aaalice + LoraManager + A-panel) is kept in
 # the repo but NO LONGER shipped — it's the unstable variant. The old bg-composite +
 # pose-selector startup paths were retired. See CLAUDE.md.
 
@@ -181,11 +182,13 @@ install_nodes () {
   clone https://github.com/bedovyy/ComfyUI-WD-Timm-Tagger      # interrogation
   clone https://github.com/scraed/LanPaint                     # LanPaint sampler (multi-sampling inpaint)
   clone https://github.com/lquesada/ComfyUI-Inpaint-CropAndStitch  # InpaintCrop/Stitch
-  clone https://github.com/ltdrdata/ComfyUI-Impact-Pack        # ImpactIfNone (needs cv2)
+  clone https://github.com/ltdrdata/ComfyUI-Impact-Pack        e41e6cd7c01c078db657957c386a4a85254e01a0  # Impact Pack v9.5 (PINNED 2026-12-05): FaceDetailer + SAMLoader for the hades workflow's face/eyes/hands detailers; ImpactIfNone (needs cv2). Very active repo — pinned so it can't drift.
+  clone https://github.com/ltdrdata/ComfyUI-Impact-Subpack     1.3.6     # Impact Subpack (PINNED tag 1.3.6): UltralyticsDetectorProvider — NOT part of Impact Pack itself; loads the yolo bbox/segm detectors
   clone https://github.com/kijai/ComfyUI-KJNodes               # SetNode/GetNode, ColorMatch, ModelPassThrough
   clone https://github.com/rgthree/rgthree-comfy               # Any Switch, Image Comparer
   clone https://github.com/nregret/Comfyui-Anima-Tools.git     0aeab65241893d9783946892c8b215f09f96ab27  # Anima-Tools (PINNED v3.4.2): artist/char/clothing/bg/pose pickers + Danbooru + own Multi LoRA Loader — used by the animatools workflow variant
-  clone https://github.com/yolain/ComfyUI-Easy-Use             f141539dfea4e69ac742967d5380cf97d60c007d  # Easy-Use (PINNED 2026-11-20): drives workflow_english_xyplot.json — easy diffusionModelLoader (Anima/Qwen) + XYPlotAdvanced + fullkSampler for A1111-style parameter grids
+  clone https://github.com/yolain/ComfyUI-Easy-Use             f141539dfea4e69ac742967d5380cf97d60c007d  # Easy-Use (PINNED 2026-11-20): drives workflow_english_xyplot.json — easy diffusionModelLoader (Anima/Qwen) + XYPlotAdvanced + fullkSampler for A1111-style parameter grids; also easy imageChooser (the hades workflow's "confirm base image" pause gate)
+  clone https://github.com/Devildonia/HaDeS-Anima-Suite        3c0a60363fab44828270128f6180e9066342c904  # HaDeS Anima Suite v0.4.7 (PINNED 2026-11-03): Anima-native loaders, LoRA loader, Prompt Studio, single/dual-pass samplers — the core of workflow_english_hades.json
   # NOTE: the workflow also references nvidia-rtx-vsr-pro / storyAura/DLSS5-Comfyui
   # (the "NvidiaUpscale" group). Those are Windows + RTX-desktop DLSS nodes and do NOT
   # run on a Linux cloud GPU, so they are intentionally NOT installed. Leave that group
@@ -214,7 +217,7 @@ install_workflows () {
   mkdir -p "$wdir"
   # workflow_english.json (Aaalice + LoraManager + A-panel) is kept in the repo but NO LONGER
   # SHIPPED — it's the unstable variant. Ship the Anima-Tools main workflow + the XY-plot sweep.
-  local wfs=(workflow_english_animatools.json workflow_english_xyplot.json)
+  local wfs=(workflow_english_animatools.json workflow_english_xyplot.json workflow_english_hades.json)
   for wf in "${wfs[@]}"; do
     echo "  GET: workflows/$wf"
     if ! curl -sL "${API_OPTS[@]}" -o "$wdir/$wf" "$base/$wf"; then
@@ -268,6 +271,27 @@ install_models () {
     fetch "https://huggingface.co/luxdelux7/ForbiddenVision_Models/resolve/main/$f" \
           "$COMFY_ROOT/models/forbidden_vision/$f"
   done
+
+  say "Detailers (hades workflow) — yolo detectors + SAM for Impact FaceDetailer"
+  # face/hands: Bingsu ADetailer v9c (best of their face/hand lines). eyes: Anzhc anime eyes seg
+  # (a segm model also yields a bbox detector, so FaceDetailer can use it directly).
+  fetch "https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov9c.pt" \
+        "$COMFY_ROOT/models/ultralytics/bbox/face_yolov9c.pt"
+  fetch "https://huggingface.co/Bingsu/adetailer/resolve/main/hand_yolov9c.pt" \
+        "$COMFY_ROOT/models/ultralytics/bbox/hand_yolov9c.pt"
+  fetch "https://huggingface.co/Anzhc/Anzhcs_YOLOs/resolve/main/Anzhc%20Eyes%20-seg-hd.pt" \
+        "$COMFY_ROOT/models/ultralytics/segm/Anzhc Eyes -seg-hd.pt"
+  fetch "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth" \
+        "$COMFY_ROOT/models/sams/sam_vit_b_01ec64.pth"
+  # Impact Subpack loads .pt files with torch weights_only; older yolo pickles fail that check
+  # unless their BASENAME is listed in this whitelist. Only the three files fetched above, from
+  # their known publishers, are listed — nothing else gets unsafe-loading.
+  local wl="$COMFY_ROOT/user/default/ComfyUI-Impact-Subpack/model-whitelist.txt"
+  mkdir -p "$(dirname "$wl")"; touch "$wl"
+  for m in face_yolov9c.pt hand_yolov9c.pt "Anzhc Eyes -seg-hd.pt"; do
+    grep -qxF "$m" "$wl" || echo "$m" >> "$wl"
+  done
+  echo "  Subpack whitelist: $(wc -l < "$wl") entr(ies) in ${wl#$COMFY_ROOT/}"
 
   say "Interrogation — WD Timm Tagger (HuggingFace, same subfolder)"
   TAG="$COMFY_ROOT/models/wd_taggers/pixai-tagger-v0.9-timm"
@@ -331,4 +355,4 @@ if [ "$WHAT" != "models" ]; then
     echo "Next: restart ComfyUI (Instance Portal -> restart comfyui, or: supervisorctl restart comfyui)"
   fi
 fi
-say "Done. In ComfyUI's Workflows panel, pick workflow_english_animatools.json (main, Anima-Tools) or workflow_english_xyplot.json (XY parameter grid)."
+say "Done. In ComfyUI's Workflows panel, pick workflow_english_animatools.json (main, Anima-Tools), workflow_english_hades.json (HaDeS: confirm gate + detailers + SeedVR2 + inpaint/outpaint) or workflow_english_xyplot.json (XY parameter grid)."
