@@ -3299,42 +3299,6 @@
    "title": "Outpaint: extend canvas (px per side)"
   },
   {
-   "id": 57,
-   "type": "Fast Groups Bypasser (rgthree)",
-   "pos": [
-    30,
-    70
-   ],
-   "size": [
-    420,
-    420
-   ],
-   "flags": {},
-   "order": 56,
-   "mode": 0,
-   "inputs": [],
-   "outputs": [
-    {
-     "name": "OPT_CONNECTION",
-     "type": "*",
-     "links": null
-    }
-   ],
-   "properties": {
-    "cnr_id": "rgthree-comfy",
-    "matchColors": "",
-    "matchTitle": "^STAGE",
-    "showNav": true,
-    "showAllGraphs": true,
-    "sort": "alphanumeric",
-    "customSortAlphabet": "",
-    "toggleRestriction": "default",
-    "Node name for S&R": "Fast Groups Bypasser (rgthree)"
-   },
-   "widgets_values": null,
-   "title": "CONTROL CENTER - toggle stages"
-  },
-  {
    "id": 58,
    "type": "Note",
    "pos": [
@@ -3358,6 +3322,30 @@
     "HOW TO USE\n1. Write the prompt in Prompt Studio. Set size/batch on Canvas.\n2. Toggle stages in the Control Center (only groups named STAGE...).\n3. Queue. The run PAUSES at 'CONFIRM base image': click the image you want, then Progress.\n   Not happy? Cancel and queue again (seed is randomize).\n4. Detailers (face > eyes > hands) reuse your base prompt + a short detail suffix.\n   Edit the suffix in each '... prompt = base prompt + this' node.\n5. SeedVR2 upscales the detailed result x2 (off by default - slow).\n\nINPAINT / OUTPAINT (STAGE 6/7)\n- Turn STAGE 1-5 OFF first (otherwise txt2img runs too).\n- Load an image. Inpaint: right-click the Load Image node > Open in MaskEditor, paint, save.\n- Outpaint: set pixels per side on 'extend canvas'. Same prompt is used.\n\nLORAS\n- LoRA A = pass 1 + prompt + detailers + inpaint.  LoRA B = pass 2 (refine) only.\n- Bypass a LoRA node (Ctrl+B) to run without it. Bold v1 at -2.0 = thinner lines.\n\nMODELS (auto-downloaded by setup_anima.sh)\nface_yolov9c / hand_yolov9c (bbox), Anzhc Eyes -seg-hd (segm), sam_vit_b."
    ],
    "title": "READ ME"
+  },
+  {
+   "id": 57,
+   "type": "Note",
+   "pos": [
+    30,
+    70
+   ],
+   "size": [
+    420,
+    420
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "CONTROL CENTER - how to toggle stages",
+   "properties": {},
+   "widgets_values": [
+    "Turn a stage on/off: right-click the title bar of a 'STAGE ...' group and use its Bypass option (or select the group and press Ctrl+B). Bypassed = purple.\n\nDefaults: STAGE 1-4 on, STAGE 5 (SeedVR2), 6 (Inpaint), 7 (Outpaint) off.\nInpaint/outpaint-only run: turn STAGES 1-5 off.\n\n(The rgthree Fast Groups Bypasser was removed: it is a frontend-only node and this box's ComfyUI sent it to the server as a real node -> 'missing_node_type' error.)"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
   }
  ],
  "links": [

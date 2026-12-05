@@ -133,7 +133,7 @@ by the session proxy, but the commit is in `main`'s history).
   → Clothing 1588 → Background 1589 → Pose 1590 → `Set_[Prompt]MainPrompt-Positive`**. 168 = quality/
   safety/meta (no score tags) + `1girl`; Character `extra_text` = `rebecca \(cyberpunk\), cyberpunk: edgerunners`; Artist =
   `@Cyicheng, @Haneru, @haku89`; General = body/face/hair/tattoos/skin + style effects (glitch art,
-  chromatic aberration…); Clothing = `black jacket`; Background = room + lighting + `depth of view`;
+  chromatic aberration…); Clothing = `black jacket`; Background = room + lighting + `depth of field`;
   Pose = `full body`. Duplicates (`high contrast`, `best quality`) kept once; underscores → spaces
   (except `score_*`). The picker field `<section>_tags` is left empty on purpose (the picker restores
   its selection from that text and can drop non-catalog tags); `extra_text` is never rewritten.
@@ -180,8 +180,11 @@ by the session proxy, but the commit is in `main`'s history).
 ### workflow_english_hades.json (new, 2026-12-05 — NOT yet queue-tested)
 HaDeS-Anima-Suite core + the parts the user actually uses. No A-panel, no LoraManager, no
 interrogator/gallery, no ComfySwitch subgraphs. 58 nodes, 11 groups:
-- **Control center**: `Fast Groups Bypasser (rgthree)` with `matchTitle="^STAGE"`,
-  `sort=alphanumeric` → one compact panel listing only the `STAGE …` groups. Plus a READ ME note.
+- **Control center**: a Note (node 57) explaining how to bypass `STAGE …` groups from each group's
+  right-click menu. It was a `Fast Groups Bypasser (rgthree)` until 2026-12-05: that node is
+  **frontend-only** (no Python class) and on the box it was sent to the server →
+  `missing_node_type … has no class_type` (Runbook #14). Don't put rgthree frontend-only nodes
+  (Fast Groups/Bypasser/Muter, Label, Bookmark, Reroute (rgthree)…) in shipped workflows.
 - **Loaders (always on)**: `HaDeSAnimaModelLoader` (flow_shift 3.0), `HaDeSAnimaCLIPLoader`,
   `HaDeSAnimaVAELoader`, **LoRA A** and **LoRA B** (`HaDeSAnimaUniversalLoraLoader`, both
   `Anima Bold v1.safetensors` @ **-2.0**, strength_clip 0.0 = same as the old MODEL-only
@@ -341,6 +344,8 @@ Lower CFG also softens edges.
     `user/default/ComfyUI-Impact-Subpack/model-whitelist.txt`, re-queue.
 13. **hades detailer errors on the Anima model** → swap that stage's FaceDetailer for
     `ForbiddenVisionFaceProcessorIntegrated` (already installed, known to work on Anima).
+14. **`invalid prompt: missing_node_type … Node '<title>' has no class_type`** → a frontend-only
+    node (e.g. rgthree Fast Groups Bypasser) got sent to the server. Delete that node and re-queue.
 
 ## Open items
 
